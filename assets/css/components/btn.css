@@ -1,0 +1,292 @@
+/* ========== BTN WRAP (обёртка с гало) ========== */
+.btn-wrap {
+	position: relative;
+	z-index: 10;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.btn-wrap--full {
+	width: 100%;
+}
+
+.btn-wrap__halo {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: 0;
+	width: calc(100% + 8px);
+	height: calc(100% + 8px);
+	transform: translate(-50%, -50%);
+	border-radius: 9999px;
+	pointer-events: none;
+	will-change: transform, opacity;
+	transition: opacity 0.16s linear;
+	opacity: 0.78;
+}
+
+.btn-wrap__halo--mirrored {
+	transform: translate(-50%, -50%) scaleX(-1);
+	opacity: 0.22;
+}
+
+.btn-wrap__halo::before {
+	content: '';
+	position: absolute;
+	inset: 2px;
+	border-radius: 9999px;
+	border: 1.5px solid transparent;
+	background: linear-gradient(transparent, transparent) padding-box,
+		linear-gradient(97.68deg, rgba(167, 139, 250, 0) 36%, rgba(186, 164, 255, 0.28) 80%, #a78bfa 94%) border-box;
+	filter: blur(2px);
+	animation: pt-halo-pulse-front 3.4s ease-in-out infinite;
+}
+
+.btn-wrap__halo::after {
+	content: '';
+	position: absolute;
+	inset: -3px;
+	border-radius: 9999px;
+	border: 2.5px solid transparent;
+	background: linear-gradient(transparent, transparent) padding-box,
+		linear-gradient(91.88deg, rgba(124, 92, 245, 0.16) 44%, #6d4aff 98.5%) border-box;
+	filter: blur(13px);
+	animation: pt-halo-pulse-back 3.4s ease-in-out infinite;
+}
+
+@keyframes pt-halo-pulse-front {
+
+	0%,
+	100% {
+		opacity: 0.45;
+	}
+
+	50% {
+		opacity: 0.85;
+	}
+}
+
+@keyframes pt-halo-pulse-back {
+
+	0%,
+	100% {
+		opacity: 0.28;
+	}
+
+	50% {
+		opacity: 0.6;
+	}
+}
+
+/* ========== BTN ========== */
+.btn {
+	position: relative;
+	z-index: 10;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	overflow: hidden;
+	border-radius: 9999px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	isolation: isolate;
+	transition: transform 0.18s var(--ease-out), border-color var(--duration-base),
+		background-color var(--duration-base), box-shadow var(--duration-base);
+}
+
+.btn:active {
+	transform: scale(0.975);
+}
+
+.btn:focus-visible {
+	outline: 2px solid #b79eff;
+	outline-offset: 3px;
+}
+
+.btn--sm {
+	height: 34px;
+	padding-inline: 1rem;
+	font-size: 13px;
+}
+
+.btn--md {
+	height: 44px;
+	padding-inline: 1.5rem;
+	font-size: 14px;
+}
+
+.btn--full {
+	width: 100%;
+}
+
+.btn--lg {
+	height: 48px;
+	padding-inline: 1.75rem;
+	font-size: 14px;
+}
+
+.btn--primary {
+	background: #dbd6f2;
+	color: #16112b;
+	border: 1px solid rgba(255, 255, 255, 0.65);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.btn--secondary {
+	background: rgba(255, 255, 255, 0.035);
+	color: #e6e3f4;
+	border: 1px solid rgba(216, 210, 248, 0.14);
+}
+
+.btn--secondary:hover {
+	border-color: rgba(216, 210, 248, 0.28);
+	color: #fff;
+}
+
+.btn__glow {
+	position: absolute;
+	z-index: -10;
+	top: 0;
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 164px;
+	height: 100%;
+	pointer-events: none;
+	transform: translateX(0);
+	will-change: transform;
+}
+
+.btn--full .btn__glow,
+.btn-wrap--full .btn__glow {
+	width: 240px;
+}
+
+.btn__blob {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+.btn__blob--deep {
+	width: 220px;
+	height: 150px;
+	filter: blur(16px);
+	opacity: 0.55;
+}
+
+.btn__blob--core {
+	width: 104px;
+	height: 104px;
+}
+
+.btn__blob--halo {
+	width: 164px;
+	height: 90px;
+	filter: blur(5px);
+}
+
+.btn__label,
+.btn__arrow {
+	position: relative;
+	z-index: 1;
+}
+
+.btn__arrow {
+	flex-shrink: 0;
+	width: 14px;
+	height: 8px;
+	transition: transform var(--duration-base) var(--ease-out);
+}
+
+.btn:hover .btn__arrow {
+	transform: translateX(2px);
+}
+
+/* --- Цвета бликов --- */
+.btn--primary .btn__blob--deep {
+	background: radial-gradient(50% 50% at 50% 50%, rgba(167, 139, 250, 0.78) 0%, rgba(124, 92, 245, 0.48) 36%, rgba(79, 57, 184, 0.16) 70%, transparent 100%);
+}
+
+.btn--primary .btn__blob--core {
+	background: radial-gradient(50% 50% at 50% 50%, #fff 4%, #c4b5fd 28%, #ddd6fe 40%, rgba(167, 139, 250, 0.45) 54%, rgba(91, 66, 198, 0) 92.5%);
+}
+
+.btn--primary .btn__blob--halo {
+	background: radial-gradient(43.3% 44.23% at 50% 49.51%, #fcfbff 28%, #ede9fe 48.5%, #d6cef8 61%, rgba(214, 211, 224, 0) 100%);
+}
+
+.btn--secondary .btn__blob--deep {
+	opacity: 0.24;
+	transition: opacity 0.22s ease;
+	background: radial-gradient(50% 50% at 50% 50%, rgba(147, 122, 245, 0.48) 0%, rgba(109, 74, 255, 0.22) 45%, transparent 100%);
+}
+
+.btn--secondary .btn__blob--core {
+	opacity: 0.24;
+	transition: opacity 0.22s ease;
+	background: radial-gradient(50% 50% at 50% 50%, rgba(237, 233, 254, 0.46) 0%, rgba(167, 139, 250, 0.24) 38%, transparent 85%);
+}
+
+.btn--secondary .btn__blob--halo {
+	opacity: 0.16;
+	transition: opacity 0.22s ease;
+	background: radial-gradient(45% 45% at 50% 50%, rgba(221, 214, 254, 0.3) 15%, rgba(167, 139, 250, 0.1) 55%, transparent 100%);
+}
+
+.btn--secondary:hover .btn__blob--deep,
+.btn--secondary:focus-visible .btn__blob--deep {
+	opacity: 0.5;
+}
+
+.btn--secondary:hover .btn__blob--core,
+.btn--secondary:focus-visible .btn__blob--core {
+	opacity: 0.52;
+}
+
+.btn--secondary:hover .btn__blob--halo,
+.btn--secondary:focus-visible .btn__blob--halo {
+	opacity: 0.34;
+}
+
+/* ========== МЕДИАЗАПРОСЫ (кнопка) ========== */
+@media (min-width: 64rem) {
+	.btn--sm {
+		height: 38px;
+		padding-inline: 20px;
+	}
+}
+
+/* ========== REDUCED MOTION (кнопка) ========== */
+@media (prefers-reduced-motion: reduce) {
+
+	.btn-wrap__halo::before,
+	.btn-wrap__halo::after {
+		animation: none;
+		opacity: 0.6;
+	}
+
+	.btn,
+	.btn__arrow,
+	.btn-wrap__halo {
+		transition: none;
+	}
+}
+
+
+@media (min-width: 64rem) {
+	.btn--lg {
+		height: 50px;
+		padding-inline: 2rem;
+		font-size: 15px;
+	}
+}
