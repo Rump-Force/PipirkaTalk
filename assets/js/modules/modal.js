@@ -1,6 +1,3 @@
-/* ==========================================================================
-   Панель авторизации и регистрации.
-'========================================================================== */
 window.PTAuth = (() => {
 	'use strict'
 
@@ -58,25 +55,15 @@ window.PTAuth = (() => {
 		let settleRaf = 0
 		let settleUntil = 0
 
-		/* ---------- 01 · Визуальный вьюпорт (клавиатура ничего не перекрывает) ---------- */
 		const syncViewport = () => {
 			const h = vv ? vv.height : window.innerHeight
 			root.style.setProperty('--pt-auth-vh', Math.round(h) + 'px')
-			if (vv) {
+			if (vv && isOpen) {
 				root.classList.add('pt-auth--vv')
 				root.style.setProperty('--pt-auth-vv-top', Math.round(vv.offsetTop) + 'px')
 			}
 		}
 
-		/* ---------- 02 · Состояние прокрутки: включаем только по факту переполнения ---------- */
-		/* ---------- 02 · Состояние прокрутки: политика зависит от режима и устройства ---------- */
-		const isMobile = () => coarse.matches || window.matchMedia('(max-width: 720px)').matches
-
-		/* Разрешение на прокрутку по режиму и устройству:
-   - Desktop + login      → запрещено (полоса скрыта, контент центрируется)
-   - Desktop + register   → разрешено при переполнении
-   - Mobile  + login      → разрешено при переполнении
-   - Mobile  + register   → разрешено всегда (полноценная прокрутка) */
 		const scrollAllowed = () => {
 			if (!scrollBox) return false
 			const active = panels[mode]
@@ -105,7 +92,6 @@ window.PTAuth = (() => {
 			})
 		}
 
-		/* следить за состоянием, пока идёт анимация увеличения панели */
 		const settleScroll = ms => {
 			const span = reduce.matches ? 0 : ms
 			settleUntil = Math.max(settleUntil, performance.now() + span)
@@ -129,7 +115,6 @@ window.PTAuth = (() => {
 			scrollBox.dataset.scroll = 'off'
 		}
 
-		/* ---------- 03 · Высота активной панели (анимация увеличения сохранена) ---------- */
 		const measure = () => {
 			const active = panels[mode]
 			if (!active || !viewport) return
@@ -161,7 +146,6 @@ window.PTAuth = (() => {
 			})
 		}
 
-		/* ---------- 04 · Активное поле всегда в видимой зоне ---------- */
 		const ensureVisible = el => {
 			if (!el || !scrollBox || !isOpen || !scrollOn) return
 			if (!scrollBox.contains(el)) return
@@ -179,7 +163,6 @@ window.PTAuth = (() => {
 			if (el && el !== dialog && scrollBox && scrollBox.contains(el)) ensureVisible(el)
 		}
 
-		/* ---------- 05 · Уведомление ---------- */
 		const showNotice = (text, tone) => {
 			if (!notice) return
 			notice.textContent = text
@@ -194,7 +177,6 @@ window.PTAuth = (() => {
 			syncScroll()
 		}
 
-		/* ---------- 06 · Ошибки полей ---------- */
 		const fieldOf = input => input.closest('.pt-auth__field')
 		const setError = (input, msg) => {
 			const field = fieldOf(input)
@@ -226,7 +208,6 @@ window.PTAuth = (() => {
 			settleScroll(320)
 		}
 
-		/* ---------- 07 · Правила ---------- */
 		const rules = {
 			login: {
 				identifier: v => (v.trim() ? '' : 'Введите логин или email.'),
@@ -287,7 +268,6 @@ window.PTAuth = (() => {
 			return ok
 		}
 
-		/* ---------- 08 · Поля: поведение ---------- */
 		Object.keys(forms).forEach(m => {
 			const form = forms[m]
 			Array.from(form.elements).forEach(input => {
@@ -343,7 +323,6 @@ window.PTAuth = (() => {
 				focusTimer = window.setTimeout(() => ensureVisible(el), coarse.matches ? 320 : 60)
 			})
 
-		/* Надёжность пароля */
 		const regPass = $('#ptAuthRegPassword')
 		const meter = $('[data-pt-auth-meter]')
 		const reqList = $('[data-pt-auth-req]')
@@ -369,7 +348,6 @@ window.PTAuth = (() => {
 			update()
 		}
 
-		/* ---------- 09 · Переключение режимов ---------- */
 		const setMode = (next, opts) => {
 			const instant = opts && opts.instant
 			if (!panels[next] || (next === mode && !instant)) return
@@ -421,7 +399,6 @@ window.PTAuth = (() => {
 				if (btn) btn.focus()
 			})
 
-		/* ---------- 10 · Открытие / закрытие ---------- */
 		const lockScroll = () => {
 			const sbw = window.innerWidth - document.documentElement.clientWidth
 			document.documentElement.style.setProperty('--pt-auth-sbw', sbw > 0 ? sbw + 'px' : '0px')
@@ -430,6 +407,8 @@ window.PTAuth = (() => {
 		const unlockScroll = () => {
 			document.documentElement.classList.remove('pt-auth-open')
 			document.documentElement.style.removeProperty('--pt-auth-sbw')
+			document.documentElement.style.overflow = ''
+			document.body.style.overflow = ''
 		}
 
 		const focusables = () => {
@@ -470,11 +449,11 @@ window.PTAuth = (() => {
 				const burger = document.querySelector('.burger[aria-expanded="true"]')
 				if (burger) burger.setAttribute('aria-expanded', 'false')
 			}
+			isOpen = true
 			syncViewport()
 			lockScroll()
 			root.classList.add('is-open')
 			root.setAttribute('aria-hidden', 'false')
-			isOpen = true
 			hideNotice()
 			resetScroll()
 			setMode(nextMode === 'register' ? 'register' : 'login', { instant: true })
@@ -492,17 +471,20 @@ window.PTAuth = (() => {
 		const close = () => {
 			if (!isOpen) return
 			isOpen = false
-			root.classList.remove('is-open')
+			root.classList.remove('is-open', 'pt-auth--vv')
+			root.style.removeProperty('--pt-auth-vv-top')
 			root.setAttribute('aria-hidden', 'true')
 			unlockScroll()
 			clearTimeout(demoTimer)
 			clearTimeout(focusTimer)
 			setBusy(false)
-			const back =
-				trigger && document.contains(trigger) && trigger.getClientRects().length
-					? trigger
-					: document.querySelector('.burger') || document.querySelector('.header__actions .btn')
-			if (back) back.focus({ preventScroll: true })
+			if (!coarse.matches) {
+				const back =
+					trigger && document.contains(trigger) && trigger.getClientRects().length
+						? trigger
+						: document.querySelector('.burger') || document.querySelector('.header__actions .btn')
+				if (back) back.focus({ preventScroll: true })
+			}
 			trigger = null
 		}
 
@@ -526,7 +508,6 @@ window.PTAuth = (() => {
 			if (isOpen) window.setTimeout(onViewportChange, 180)
 		})
 
-		/* ---------- 11 · Отправка ---------- */
 		const setBusy = v => {
 			busy = v
 			const form = forms[mode]
@@ -599,7 +580,6 @@ window.PTAuth = (() => {
 				showNotice('Восстановление пароля появится после подключения серверной логики.')
 			})
 
-		/* ---------- 12 · Ссылки на документы ---------- */
 		const applyTerms = () => {
 			const slot = $('[data-pt-auth-terms]')
 			if (!slot) return
@@ -625,7 +605,6 @@ window.PTAuth = (() => {
 		}
 		applyTerms()
 
-		/* ---------- 13 · Свечение кнопок: только если внешнего драйвера нет ---------- */
 		const glowProbe = () => {
 			const btn = root.querySelector('[data-btn]')
 			const glow = btn && btn.querySelector('[data-glow]')
@@ -691,7 +670,6 @@ window.PTAuth = (() => {
 			})
 		}
 
-		/* ---------- 14 · Подключение к кнопке «Войти» ---------- */
 		const bindTriggers = () => {
 			$$('[data-pt-auth-open]', document).forEach(el => {
 				if (el.dataset.ptAuthBound) return
@@ -720,7 +698,6 @@ window.PTAuth = (() => {
 		}
 		bindTriggers()
 
-		/* ---------- API ---------- */
 		const destroy = () => {
 			cleanups.forEach(fn => fn())
 			clearTimeout(demoTimer)
@@ -729,6 +706,7 @@ window.PTAuth = (() => {
 			if (settleRaf) cancelAnimationFrame(settleRaf)
 			unlockScroll()
 			root.classList.remove('is-open', 'pt-auth--own-glow', 'pt-auth--vv')
+			root.style.removeProperty('--pt-auth-vv-top')
 			root.setAttribute('aria-hidden', 'true')
 			delete root.dataset.ptAuthReady
 		}
