@@ -21,6 +21,7 @@
 		'': 'Главная',
 		'index.html': 'Главная',
 		'about.html': 'О проекте',
+		'features.html': 'Возможности',
 		'contacts.html': 'Контакты',
 		'download.html': 'Скачать',
 	}

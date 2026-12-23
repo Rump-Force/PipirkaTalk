@@ -7,7 +7,6 @@ window.PTFooter = (() => {
 		tagline: 'Создано для общения',
 		links: {
 			home: '#home',
-			features: '#features',
 			about: '#about',
 			contacts: null,
 			personal: null,

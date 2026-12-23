@@ -1,0 +1,1574 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Возможности — PipirkaTalk</title>
+		<meta
+			name="description"
+			content="Возможности PipirkaTalk: общение без границ, голосовые сообщения, новые знакомства и групповые чаты — всё в одном пространстве."
+		/>
+		<link rel="canonical" href="https://rump-force.github.io/PipirkaTalk/pages/features.html" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="PipirkaTalk" />
+		<meta property="og:locale" content="ru_RU" />
+		<meta property="og:title" content="Возможности — PipirkaTalk" />
+		<meta
+			property="og:description"
+			content="Возможности PipirkaTalk: общение без границ, голосовые сообщения, новые знакомства и групповые чаты — всё в одном пространстве."
+		/>
+		<meta property="og:url" content="https://rump-force.github.io/PipirkaTalk/pages/features.html" />
+		<meta property="og:image" content="https://rump-force.github.io/PipirkaTalk/assets/img/og/og-features.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="PipirkaTalk — больше, чем просто переписка" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Возможности — PipirkaTalk" />
+		<meta
+			name="twitter:description"
+			content="Возможности PipirkaTalk: общение без границ, голосовые сообщения, новые знакомства и групповые чаты — всё в одном пространстве."
+		/>
+		<meta name="twitter:image" content="https://rump-force.github.io/PipirkaTalk/assets/img/og/og-features.png" />
+		<link rel="icon" href="../assets/img/icons/PipirkaTalk.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="../assets/css/base/reset.css" />
+		<link rel="stylesheet" href="../assets/css/layout/header.css" />
+		<!-- Шапка сайта -->
+		<link rel="stylesheet" href="../assets/css/pages/features.css" />
+
+		<link rel="stylesheet" href="../assets/css/components/btn.css" />
+		<!-- Все кнопки в header -->
+		<link rel="stylesheet" href="../assets/css/layout/footer.css" />
+		<!--Подвал -->
+		<link rel="stylesheet" href="../assets/css/components/modal.css" />
+		<link rel="stylesheet" href="../assets/css/components/page-transition.css" />
+		<link rel="stylesheet" href="../assets/css/components/back-to-top.css" />
+		<script>
+			;(() => {
+				try {
+					if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+					if (sessionStorage.getItem('pt_page_transition') === '1') {
+						sessionStorage.removeItem('pt_page_transition')
+						const root = document.documentElement
+						root.classList.add('pt-page-pending')
+						window.setTimeout(() => root.classList.remove('pt-page-pending'), 1800)
+					}
+				} catch (_) {}
+			})()
+		</script>
+	</head>
+
+	<body>
+		<div class="page">
+			<header class="header" data-scrolled="false">
+				<div class="header__decor" aria-hidden="true"></div>
+
+				<div class="header__container container">
+					<a href="../index.html" class="header__brand brand" aria-label="PipirkaTalk — на главную">
+						<span class="brand__logo" aria-hidden="true">
+							<img class="brand__logo-img" src="../assets/img/content/logo_1.webp" alt="" />
+							<!-- <svg viewBox="0 0 16 16" fill="none" class="brand__logo-icon">
+								<path
+									d="M8 3.25v9.5M3.25 8h9.5"
+									stroke="currentColor"
+									stroke-width="1.25"
+									stroke-linecap="round"
+								></path>
+							</svg> -->
+						</span>
+						<span class="brand__name">PipirkaTalk</span>
+					</a>
+
+					<nav class="header__nav nav" aria-label="Основная навигация">
+						<a href="../index.html" class="nav__link">
+							<span>Главная</span>
+							<span class="nav__underline" aria-hidden="true"></span>
+						</a>
+						<a href="../pages/features.html" class="nav__link nav__link--current" aria-current="page">
+							<span>Возможности</span>
+							<span class="nav__underline" aria-hidden="true"></span>
+						</a>
+						<a href="../pages/about.html" class="nav__link">
+							<span>О проекте</span>
+							<span class="nav__underline" aria-hidden="true"></span>
+						</a>
+						<a href="../pages/contacts.html" class="nav__link">
+							<span>Контакты</span>
+							<span class="nav__underline" aria-hidden="true"></span>
+						</a>
+						<!-- <a href="download.html" class="nav__link">
+							<span>ТЕСТ</span>
+							<span class="nav__underline" aria-hidden="true"></span>
+						</a> -->
+					</nav>
+
+					<div class="header__actions">
+						<div class="btn-wrap">
+							<button
+								type="button"
+								class="btn btn--secondary btn--sm"
+								data-btn="true"
+								data-testid="header-login-btn"
+							>
+								<span class="btn__glow" data-glow="true" aria-hidden="true">
+									<span class="btn__blob btn__blob--deep"></span>
+									<span class="btn__blob btn__blob--core"></span>
+									<span class="btn__blob btn__blob--halo"></span>
+								</span>
+								<span class="btn__label">Войти</span>
+							</button>
+						</div>
+
+						<div class="btn-wrap">
+							<span class="btn-wrap__halo btn-wrap__halo--normal" aria-hidden="true"></span>
+							<span class="btn-wrap__halo btn-wrap__halo--mirrored" aria-hidden="true"></span>
+							<a
+								href="../pages/download.html"
+								class="btn btn--primary btn--sm"
+								data-btn="true"
+								data-testid="header-start-btn"
+							>
+								<span class="btn__glow" data-glow="true" aria-hidden="true">
+									<span class="btn__blob btn__blob--deep"></span>
+									<span class="btn__blob btn__blob--core"></span>
+									<span class="btn__blob btn__blob--halo"></span>
+								</span>
+								<span class="btn__label">Попробовать сейчас</span>
+								<svg
+									class="btn__arrow"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 17 9"
+									aria-hidden="true"
+								>
+									<path
+										fill="currentColor"
+										fill-rule="evenodd"
+										d="m12.495 0 4.495 4.495-4.495 4.495-.99-.99 2.805-2.805H0v-1.4h14.31L11.505.99z"
+										clip-rule="evenodd"
+									></path>
+								</svg>
+							</a>
+						</div>
+					</div>
+
+					<button
+						type="button"
+						class="header__burger burger"
+						aria-expanded="false"
+						aria-controls="mobile-menu"
+						aria-label="Открыть меню"
+					>
+						<span class="burger__box">
+							<span class="burger__line burger__line--top" aria-hidden="true"></span>
+							<span class="burger__line burger__line--bottom" aria-hidden="true"></span>
+						</span>
+					</button>
+				</div>
+			</header>
+
+			<div
+				id="mobile-menu"
+				class="mobile-menu"
+				role="dialog"
+				aria-modal="true"
+				aria-label="Мобильная навигация PipirkaTalk"
+				aria-hidden="true"
+			>
+				<div class="mobile-menu__backdrop" aria-hidden="true"></div>
+
+				<div class="mobile-menu__content">
+					<nav class="mobile-menu__nav" aria-label="Мобильное меню"></nav>
+
+					<div class="mobile-menu__actions">
+						<div class="btn-wrap btn-wrap--full">
+							<span class="btn-wrap__halo btn-wrap__halo--normal" aria-hidden="true"></span>
+							<span class="btn-wrap__halo btn-wrap__halo--mirrored" aria-hidden="true"></span>
+							<button
+								type="button"
+								class="btn btn--primary btn--md btn--full"
+								data-btn="true"
+								data-testid="mobile-start-btn"
+							>
+								<span class="btn__glow" data-glow="true" aria-hidden="true">
+									<span class="btn__blob btn__blob--deep"></span>
+									<span class="btn__blob btn__blob--core"></span>
+									<span class="btn__blob btn__blob--halo"></span>
+								</span>
+								<span class="btn__label">Попробовать сейчас</span>
+								<svg
+									class="btn__arrow"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 17 9"
+									aria-hidden="true"
+								>
+									<path
+										fill="currentColor"
+										fill-rule="evenodd"
+										d="m12.495 0 4.495 4.495-4.495 4.495-.99-.99 2.805-2.805H0v-1.4h14.31L11.505.99z"
+										clip-rule="evenodd"
+									></path>
+								</svg>
+							</button>
+						</div>
+
+						<div class="btn-wrap btn-wrap--full">
+							<button
+								type="button"
+								class="btn btn--secondary btn--md btn--full"
+								data-btn="true"
+								data-testid="mobile-login-btn"
+							>
+								<span class="btn__glow" data-glow="true" aria-hidden="true">
+									<span class="btn__blob btn__blob--deep"></span>
+									<span class="btn__blob btn__blob--core"></span>
+									<span class="btn__blob btn__blob--halo"></span>
+								</span>
+								<span class="btn__label">Войти</span>
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<main class="pt-features" id="main">
+			<section class="pt-beyond" data-pt-beyond aria-labelledby="ptBeyondTitle">
+				<div class="pt-beyond__inner">
+					<header class="pt-beyond__intro">
+						<p class="pt-beyond__eyebrow">ВОЗМОЖНОСТИ · PIPIRKATALK</p>
+						<h1 class="pt-beyond__title" id="ptBeyondTitle">
+							Больше, чем просто
+							<span class="pt-beyond__grad">переписка</span>
+						</h1>
+						<p class="pt-beyond__lede">
+							Всё необходимое для общения, знакомств и совместного времяпровождения — в одном
+							пространстве.
+						</p>
+					</header>
+
+					<div class="pt-beyond__grid">
+						<!-- 01 · Компактная карточка: живое общение -->
+						<article
+							class="pt-beyond__card pt-beyond__card--compact pt-beyond__card--chat"
+							id="chat"
+							data-pt-card
+							style="--d: 0.04s"
+						>
+							<span class="pt-beyond__light" aria-hidden="true"></span>
+							<div class="pt-beyond__scene" aria-hidden="true">
+								<span class="pt-beyond__floor"></span>
+								<div class="pt-beyond__stage" data-pt-stage>
+									<div class="ptb-obj ptb-slab ptb-chat-a">
+										<i class="ptb-side" style="--i: 3"></i>
+										<i class="ptb-side" style="--i: 2"></i>
+										<i class="ptb-side" style="--i: 1"></i>
+										<div class="ptb-face ptb-face--glass">
+											<span class="ptb-text">Как прошёл день?</span>
+										</div>
+									</div>
+									<div class="ptb-obj ptb-slab ptb-chat-b">
+										<i class="ptb-side" style="--i: 3"></i>
+										<i class="ptb-side" style="--i: 2"></i>
+										<i class="ptb-side" style="--i: 1"></i>
+										<div class="ptb-face ptb-face--violet">
+											<span class="ptb-text">Уже скучаю 💜</span>
+										</div>
+									</div>
+									<div class="ptb-obj ptb-slab ptb-chat-typing">
+										<i class="ptb-side" style="--i: 2"></i>
+										<i class="ptb-side" style="--i: 1"></i>
+										<div class="ptb-face ptb-face--glass">
+											<span class="ptb-dots">
+												<i></i>
+												<i></i>
+												<i></i>
+											</span>
+										</div>
+									</div>
+									<div class="ptb-obj ptb-orb ptb-chat-laugh">😂</div>
+									<div class="ptb-obj ptb-orb ptb-chat-heart">❤️</div>
+									<div class="ptb-obj ptb-orb ptb-chat-dot1"></div>
+									<div class="ptb-obj ptb-orb ptb-chat-dot2"></div>
+								</div>
+							</div>
+							<div class="pt-beyond__body">
+								<span class="pt-beyond__num">01</span>
+								<h3 class="pt-beyond__card-title">Общение без границ</h3>
+								<p class="pt-beyond__card-text">
+									Общайтесь, делитесь мыслями и оставайтесь на связи с теми, кто вам дорог.
+								</p>
+							</div>
+						</article>
+
+						<!-- 02 · Широкая карточка: голосовые сообщения -->
+						<article
+							class="pt-beyond__card pt-beyond__card--wide pt-beyond__card--voice"
+							id="voice"
+							data-pt-card
+							style="--d: 0.12s"
+						>
+							<span class="pt-beyond__light" aria-hidden="true"></span>
+							<div class="pt-beyond__body">
+								<span class="pt-beyond__num">02</span>
+								<h3 class="pt-beyond__card-title">Больше эмоций в голосе</h3>
+								<p class="pt-beyond__card-text">
+									Иногда голос может сказать гораздо больше, чем обычное сообщение.
+								</p>
+								<p class="pt-beyond__hint" data-pt-beyond-hint role="status" aria-live="polite"></p>
+							</div>
+							<div class="pt-beyond__scene">
+								<span class="pt-beyond__floor" aria-hidden="true"></span>
+								<div class="pt-beyond__stage" data-pt-stage>
+									<span class="ptb-obj ptb-ring ptb-voice-ring-a" aria-hidden="true"></span>
+									<span class="ptb-obj ptb-ring ptb-voice-ring-b" aria-hidden="true"></span>
+
+									<div class="ptb-obj ptb-slab ptb-voice" data-pt-beyond-voice>
+										<i class="ptb-side" style="--i: 4" aria-hidden="true"></i>
+										<i class="ptb-side" style="--i: 3" aria-hidden="true"></i>
+										<i class="ptb-side" style="--i: 2" aria-hidden="true"></i>
+										<i class="ptb-side" style="--i: 1" aria-hidden="true"></i>
+										<div class="ptb-face ptb-face--glass ptb-voice-face">
+											<!-- AUDIO SLOT: замени src на свой файл (или добавь второй <source>).
+	                     Пока файл не подключён, кнопка подготовлена и не имитирует воспроизведение. -->
+											<audio data-pt-beyond-audio preload="metadata">
+												<source src="../assets/audio/voiceload.mp3" type="audio/mpeg" />
+											</audio>
+											<button
+												class="ptb-play"
+												type="button"
+												data-pt-beyond-play
+												aria-label="Воспроизвести голосовое сообщение"
+											>
+												<i class="ptb-side" style="--i: 2" aria-hidden="true"></i>
+												<i class="ptb-side" style="--i: 1" aria-hidden="true"></i>
+												<span class="ptb-play-face">
+													<span class="ptb-play-ico ptb-play-ico--play" aria-hidden="true"></span>
+													<span class="ptb-play-ico ptb-play-ico--pause" aria-hidden="true"></span>
+												</span>
+											</button>
+											<span class="ptb-voice-mid">
+												<span class="ptb-wave" data-pt-beyond-wave aria-hidden="true">
+													<i style="--h: 10px"></i>
+													<i style="--h: 18px"></i>
+													<i style="--h: 26px"></i>
+													<i style="--h: 14px"></i>
+													<i style="--h: 30px"></i>
+													<i style="--h: 20px"></i>
+													<i style="--h: 34px"></i>
+													<i style="--h: 16px"></i>
+													<i style="--h: 28px"></i>
+													<i style="--h: 12px"></i>
+													<i style="--h: 24px"></i>
+													<i style="--h: 18px"></i>
+													<i style="--h: 30px"></i>
+													<i style="--h: 14px"></i>
+												</span>
+												<span class="ptb-rail" aria-hidden="true">
+													<span class="ptb-rail-fill" data-pt-beyond-rail></span>
+												</span>
+											</span>
+											<span class="ptb-time" data-pt-beyond-time>0:00</span>
+										</div>
+									</div>
+
+									<div class="ptb-obj ptb-orb ptb-voice-note" aria-hidden="true">♪</div>
+									<div class="ptb-obj ptb-orb ptb-voice-mini" aria-hidden="true"></div>
+								</div>
+							</div>
+						</article>
+
+						<!-- 03 · Широкая карточка: друзья и знакомства -->
+						<article
+							class="pt-beyond__card pt-beyond__card--wide pt-beyond__card--people"
+							id="people"
+							data-pt-card
+							style="--d: 0.2s"
+						>
+							<span class="pt-beyond__light" aria-hidden="true"></span>
+							<div class="pt-beyond__body">
+								<span class="pt-beyond__num">03</span>
+								<h3 class="pt-beyond__card-title">Люди, которые рядом</h3>
+								<p class="pt-beyond__card-text">
+									Находите интересных людей, знакомьтесь и расширяйте свой круг общения.
+								</p>
+							</div>
+							<div class="pt-beyond__scene" aria-hidden="true">
+								<span class="pt-beyond__floor"></span>
+								<div class="pt-beyond__stage" data-pt-stage>
+									<svg
+										class="ptb-arcs"
+										viewBox="0 0 520 300"
+										fill="none"
+										preserveAspectRatio="xMidYMid meet"
+									>
+										<defs>
+											<linearGradient id="ptbArc" x1="0" y1="0" x2="1" y2="1">
+												<stop offset="0" stop-color="#c4b5fd" stop-opacity="0" />
+												<stop offset=".5" stop-color="#a78bfa" stop-opacity=".85" />
+												<stop offset="1" stop-color="#d946ef" stop-opacity="0" />
+											</linearGradient>
+										</defs>
+										<path
+											d="M70 110C150 40 250 60 330 130"
+											stroke="url(#ptbArc)"
+											stroke-width="1.4"
+										/>
+										<path
+											d="M110 200C190 250 300 230 380 160"
+											stroke="url(#ptbArc)"
+											stroke-width="1.4"
+										/>
+										<path
+											d="M90 150C180 120 260 190 360 120"
+											stroke="url(#ptbArc)"
+											stroke-width="1"
+											opacity=".6"
+										/>
+									</svg>
+
+									<div class="ptb-obj ptb-slab ptb-row-back">
+										<i class="ptb-side" style="--i: 2"></i>
+										<i class="ptb-side" style="--i: 1"></i>
+										<div class="ptb-face ptb-face--glass ptb-row">
+											<span class="ptb-orb ptb-orb--inline ptb-orb--t">Т</span>
+											<span class="ptb-row-body">
+												<span class="ptb-row-name">Тимур</span>
+												<span class="ptb-line" style="--w: 72%"></span>
+											</span>
+										</div>
+									</div>
+									<div class="ptb-obj ptb-slab ptb-row-mid">
+										<i class="ptb-side" style="--i: 3"></i>
+										<i class="ptb-side" style="--i: 2"></i>
+										<i class="ptb-side" style="--i: 1"></i>
+										<div class="ptb-face ptb-face--glass ptb-row">
+											<span class="ptb-orb ptb-orb--inline ptb-orb--s">
+												С
+												<span class="ptb-online"></span>
+											</span>
+											<span class="ptb-row-body">
+												<span class="ptb-row-name">Соня</span>
+												<span class="ptb-line" style="--w: 54%"></span>
+											</span>
+											<span class="ptb-row-time">11:07</span>
+										</div>
+									</div>
+									<div class="ptb-obj ptb-slab ptb-profile">
+										<i class="ptb-side" style="--i: 4"></i>
+										<i class="ptb-side" style="--i: 3"></i>
+										<i class="ptb-side" style="--i: 2"></i>
+										<i class="ptb-side" style="--i: 1"></i>
+										<div class="ptb-face ptb-face--glass ptb-profile-face">
+											<span class="ptb-profile-top">
+												<span class="ptb-orb ptb-orb--inline ptb-orb--xl ptb-orb--a">
+													А
+													<span class="ptb-online"></span>
+												</span>
+												<span class="ptb-profile-id">
+													<span class="ptb-row-name">Аня Соколова</span>
+													<span class="ptb-row-sub">@anya · Казань</span>
+												</span>
+											</span>
+											<span class="ptb-tags">
+												<span class="ptb-tag">Кино</span>
+												<span class="ptb-tag">Походы</span>
+												<span class="ptb-tag">Инди</span>
+											</span>
+										</div>
+									</div>
+									<div class="ptb-obj ptb-slab ptb-chip-new">
+										<i class="ptb-side" style="--i: 2"></i>
+										<i class="ptb-side" style="--i: 1"></i>
+										<div class="ptb-face ptb-face--violet">
+											<span class="ptb-text">＋ Новый контакт</span>
+										</div>
+									</div>
+									<div class="ptb-obj ptb-orb ptb-people-m">М</div>
+									<div class="ptb-obj ptb-orb ptb-people-t">Т</div>
+								</div>
+							</div>
+						</article>
+
+						<!-- 04 · Компактная карточка: совместное времяпровождение -->
+						<article
+							class="pt-beyond__card pt-beyond__card--compact pt-beyond__card--group"
+							id="groups"
+							data-pt-card
+							style="--d: 0.28s"
+						>
+							<span class="pt-beyond__light" aria-hidden="true"></span>
+							<div class="pt-beyond__scene" aria-hidden="true">
+								<span class="pt-beyond__floor"></span>
+								<div class="pt-beyond__stage" data-pt-stage>
+									<span class="ptb-obj ptb-ring ptb-group-table"></span>
+									<div class="ptb-obj ptb-slab ptb-group-panel">
+										<i class="ptb-side" style="--i: 4"></i>
+										<i class="ptb-side" style="--i: 3"></i>
+										<i class="ptb-side" style="--i: 2"></i>
+										<i class="ptb-side" style="--i: 1"></i>
+										<div class="ptb-face ptb-face--glass ptb-group-face">
+											<span class="ptb-group-head">
+												<span class="ptb-stack">
+													<span class="ptb-orb ptb-orb--inline ptb-orb--xs ptb-orb--m">М</span>
+													<span class="ptb-orb ptb-orb--inline ptb-orb--xs ptb-orb--s">С</span>
+													<span class="ptb-orb ptb-orb--inline ptb-orb--xs ptb-orb--t">Т</span>
+												</span>
+												<span class="ptb-row-name">Киноклуб 🎬</span>
+											</span>
+											<span class="ptb-mini-msg ptb-mini-msg--in">
+												<span class="ptb-line" style="--w: 82%"></span>
+											</span>
+											<span class="ptb-mini-msg ptb-mini-msg--out">
+												<span class="ptb-line" style="--w: 60%"></span>
+											</span>
+											<span class="ptb-group-foot">
+												<span class="ptb-online ptb-online--static"></span>
+												Сейчас в чате: 3
+											</span>
+										</div>
+									</div>
+									<div class="ptb-obj ptb-slab ptb-group-bubble">
+										<i class="ptb-side" style="--i: 2"></i>
+										<i class="ptb-side" style="--i: 1"></i>
+										<div class="ptb-face ptb-face--violet">
+											<span class="ptb-text">Кто в деле? 🍿</span>
+										</div>
+									</div>
+									<div class="ptb-obj ptb-slab ptb-group-react">
+										<i class="ptb-side" style="--i: 2"></i>
+										<i class="ptb-side" style="--i: 1"></i>
+										<div class="ptb-face ptb-face--glass"><span class="ptb-text">🔥 3</span></div>
+									</div>
+									<div class="ptb-obj ptb-orb ptb-group-m">М</div>
+									<div class="ptb-obj ptb-orb ptb-group-s">С</div>
+									<div class="ptb-obj ptb-orb ptb-group-t">Т</div>
+								</div>
+							</div>
+							<div class="pt-beyond__body">
+								<span class="pt-beyond__num">04</span>
+								<h3 class="pt-beyond__card-title">Проводите время вместе</h3>
+								<p class="pt-beyond__card-text">
+									Общайтесь в компаниях, делитесь впечатлениями и создавайте собственные истории.
+								</p>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- ================= CTA ================= -->
+			<section class="pt-features__cta" aria-labelledby="ptFeaturesCtaTitle">
+				<div class="pt-features__cta-inner">
+					<p class="pt-features__cta-eyebrow">PIPIRKATALK</p>
+					<h2 class="pt-features__cta-title" id="ptFeaturesCtaTitle">
+						Готовы попробовать
+						<span>вживую?</span>
+					</h2>
+					<p class="pt-features__cta-text">
+						Скачайте PipirkaTalk для Windows или Android — и оставайтесь на связи с теми, кто
+						вам дорог.
+					</p>
+					<div class="pt-features__cta-actions">
+						<div class="btn-wrap">
+							<span class="btn-wrap__halo btn-wrap__halo--normal" aria-hidden="true"></span>
+							<span class="btn-wrap__halo btn-wrap__halo--mirrored" aria-hidden="true"></span>
+							<a class="btn btn--primary btn--lg" href="download.html" data-btn="true">
+								<span class="btn__glow" data-glow="true" aria-hidden="true">
+									<span class="btn__blob btn__blob--deep"></span>
+									<span class="btn__blob btn__blob--core"></span>
+									<span class="btn__blob btn__blob--halo"></span>
+								</span>
+								<span class="btn__label">Скачать PipirkaTalk</span>
+								<svg
+									class="btn__arrow"
+									width="17"
+									height="9"
+									viewBox="0 0 17 9"
+									fill="none"
+									aria-hidden="true"
+								>
+									<path
+										fill="currentColor"
+										d="m12.495 0 4.495 4.495-4.495 4.495-.99-.99 2.805-2.805H0v-1.4h14.31L11.505.99z"
+									/>
+								</svg>
+							</a>
+						</div>
+
+						<div class="btn-wrap">
+							<a class="btn btn--secondary btn--lg" href="contacts.html" data-btn="true">
+								<span class="btn__glow" data-glow="true" aria-hidden="true">
+									<span class="btn__blob btn__blob--deep"></span>
+									<span class="btn__blob btn__blob--core"></span>
+									<span class="btn__blob btn__blob--halo"></span>
+								</span>
+								<span class="btn__label">Написать автору</span>
+							</a>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="pt-footer" data-pt-footer>
+			<span class="pt-footer__glow" aria-hidden="true"></span>
+
+			<div class="pt-footer__inner">
+				<div class="pt-footer__top">
+					<!-- Фирменный блок -->
+					<div class="pt-footer__brand">
+						<a
+							class="pt-footer__brand-link"
+							href="../index.html"
+							aria-label="PipirkaTalk — на главную"
+						>
+							<span class="pt-footer__logo">
+								<img src="../assets/img/content/logo_1.webp" alt="" class="pt-footer__logo-img" />
+							</span>
+							<span class="pt-footer__name">
+								Pipirka
+								<span class="pt-footer__name-accent">Talk</span>
+							</span>
+						</a>
+
+						<p class="pt-footer__about">
+							Пространство для общения, новых знакомств и людей, с которыми хочется проводить время.
+						</p>
+
+						<div class="pt-footer__socials" role="group" aria-label="Социальные сети PipirkaTalk">
+							<a
+								class="pt-footer__social"
+								style="--i: 0"
+								data-pt-social="telegram"
+								aria-label="Telegram"
+								aria-disabled="true"
+								tabindex="0"
+							>
+								<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+									<path
+										d="M21.5 4.5 2.9 11.6c-.8.3-.8 1.5.05 1.75l4.9 1.5 1.85 5.3c.2.6 1 .75 1.4.25l2.4-2.85 4.7 3.45c.55.4 1.35.1 1.5-.6l3-14.4c.15-.7-.55-1.3-1.2-1Z"
+										stroke="currentColor"
+										stroke-width="1.4"
+										stroke-linejoin="round"
+									/>
+									<path
+										d="m7.9 14.9 10.4-7.4-7.6 8.6"
+										stroke="currentColor"
+										stroke-width="1.2"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</a>
+							<a
+								class="pt-footer__social"
+								style="--i: 1"
+								data-pt-social="instagram"
+								aria-label="Instagram"
+								aria-disabled="true"
+								tabindex="0"
+							>
+								<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+									<rect
+										x="3.5"
+										y="3.5"
+										width="17"
+										height="17"
+										rx="5"
+										stroke="currentColor"
+										stroke-width="1.4"
+									/>
+									<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.4" />
+									<circle cx="16.9" cy="7.1" r="1.1" fill="currentColor" />
+								</svg>
+							</a>
+							<a
+								class="pt-footer__social"
+								style="--i: 2"
+								data-pt-social="youtube"
+								aria-label="YouTube"
+								aria-disabled="true"
+								tabindex="0"
+							>
+								<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+									<rect
+										x="2.5"
+										y="5.5"
+										width="19"
+										height="13"
+										rx="4"
+										stroke="currentColor"
+										stroke-width="1.4"
+									/>
+									<path
+										d="M10.3 9.6 15.4 12l-5.1 2.4Z"
+										stroke="currentColor"
+										stroke-width="1.4"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</a>
+							<a
+								class="pt-footer__social"
+								style="--i: 3"
+								data-pt-social="x"
+								aria-label="X"
+								aria-disabled="true"
+								tabindex="0"
+							>
+								<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+									<path
+										d="M4.5 4.5 19.5 19.5M19.5 4.5 4.5 19.5"
+										stroke="currentColor"
+										stroke-width="1.7"
+										stroke-linecap="round"
+									/>
+								</svg>
+							</a>
+						</div>
+					</div>
+
+					<!-- Навигационные колонки -->
+					<div class="pt-footer__cols">
+						<nav class="pt-footer__col" aria-labelledby="ptFooterNav">
+							<h2 class="pt-footer__col-title" id="ptFooterNav">Навигация</h2>
+							<ul class="pt-footer__list">
+								<li><a class="pt-footer__link" href="../index.html">Главная</a></li>
+								<li><a class="pt-footer__link" href="../pages/features.html">Возможности</a></li>
+								<li><a class="pt-footer__link" href="../pages/about.html">О проекте</a></li>
+								<li><a class="pt-footer__link" href="../pages/contacts.html">Контакты</a></li>
+							</ul>
+						</nav>
+
+						<nav class="pt-footer__col" aria-labelledby="ptFooterFeatures">
+							<h2 class="pt-footer__col-title" id="ptFooterFeatures">Возможности</h2>
+							<ul class="pt-footer__list">
+								<li><a class="pt-footer__link" href="#chat">Личные сообщения</a></li>
+								<li><a class="pt-footer__link" href="#voice">Голосовые сообщения</a></li>
+								<li><a class="pt-footer__link" href="#people">Друзья</a></li>
+								<li><a class="pt-footer__link" href="#groups">Групповые чаты</a></li>
+							</ul>
+						</nav>
+
+						<nav class="pt-footer__col" aria-labelledby="ptFooterInfo">
+							<h2 class="pt-footer__col-title" id="ptFooterInfo">Информация</h2>
+							<ul class="pt-footer__list">
+								<li>
+									<a class="pt-footer__link" data-pt-link="terms" aria-disabled="true" tabindex="0">
+										Пользовательское соглашение
+									</a>
+								</li>
+								<li>
+									<a
+										class="pt-footer__link"
+										data-pt-link="privacy"
+										aria-disabled="true"
+										tabindex="0"
+									>
+										Политика конфиденциальности
+									</a>
+								</li>
+								<li>
+									<a class="pt-footer__link" data-pt-link="rules" aria-disabled="true" tabindex="0">
+										Правила использования
+									</a>
+								</li>
+							</ul>
+						</nav>
+					</div>
+
+								<!-- Нижняя часть -->
+				<div class="pt-footer__bottom">
+					<p class="pt-footer__note" data-pt-note role="status" aria-live="polite"></p>
+					<hr class="pt-footer__divider" />
+					<div class="pt-footer__bar">
+						<p class="pt-footer__copy" data-pt-copy>© 2026 PipirkaTalk. Все права защищены</p>
+						<p class="pt-footer__tagline" data-pt-tagline>
+							<span class="pt-footer__pulse" aria-hidden="true"></span>
+							Создано для общения
+						</p>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<div class="pt-auth" data-pt-auth aria-hidden="true">
+			<div class="pt-auth__scrim" data-pt-auth-close></div>
+
+			<div
+				class="pt-auth__dialog"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="ptAuthTitleLogin"
+				tabindex="-1"
+				data-pt-auth-dialog
+			>
+				<!-- Левая витрина (desktop) -->
+				<aside class="pt-auth__aside" aria-hidden="true">
+					<div class="pt-auth__aside-head">
+						<span class="pt-auth__mark">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+								<path
+									d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.4 3.4A.6.6 0 0 1 4.6 19l.5-3H6.5A2.5 2.5 0 0 1 4 13.5Z"
+									fill="currentColor"
+									opacity=".92"
+								/>
+								<circle cx="9" cy="10" r="1.1" fill="#2e1065" />
+								<circle cx="12.5" cy="10" r="1.1" fill="#2e1065" />
+								<circle cx="16" cy="10" r="1.1" fill="#2e1065" />
+							</svg>
+						</span>
+						<span class="pt-auth__brand">
+							Pipirka
+							<span>Talk</span>
+						</span>
+					</div>
+
+					<p class="pt-auth__aside-title">
+						Общение,
+						<br />
+						которое продолжается
+					</p>
+					<p class="pt-auth__aside-text">
+						Переписки, голосовые сообщения и компании друзей — в одном пространстве.
+					</p>
+
+					<div class="pt-auth__scene">
+						<span class="pt-auth__scene-floor"></span>
+						<div class="pt-auth__scene-stage">
+							<div class="pta-obj pta-slab pta-msg-a">
+								<i class="pta-side" style="--i: 2"></i>
+								<i class="pta-side" style="--i: 1"></i>
+								<div class="pta-face pta-face--glass"><span>Ты уже здесь? 😄</span></div>
+							</div>
+							<div class="pta-obj pta-slab pta-msg-b">
+								<i class="pta-side" style="--i: 2"></i>
+								<i class="pta-side" style="--i: 1"></i>
+								<div class="pta-face pta-face--violet"><span>Захожу 💜</span></div>
+							</div>
+							<div class="pta-obj pta-slab pta-typing">
+								<i class="pta-side" style="--i: 1"></i>
+								<div class="pta-face pta-face--glass">
+									<span class="pta-dots">
+										<i></i>
+										<i></i>
+										<i></i>
+									</span>
+								</div>
+							</div>
+							<div class="pta-obj pta-orb pta-orb--a">А</div>
+							<div class="pta-obj pta-orb pta-orb--b">😂</div>
+						</div>
+					</div>
+
+					<ul class="pt-auth__aside-list">
+						<li>
+							<span class="pt-auth__aside-ico">
+								<svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+									<path
+										d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.4 3.4A.6.6 0 0 1 4.6 19l.5-3H6.5A2.5 2.5 0 0 1 4 13.5Z"
+										stroke="currentColor"
+										stroke-width="1.6"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</span>
+							Личные переписки
+						</li>
+						<li>
+							<span class="pt-auth__aside-ico">
+								<svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+									<path
+										d="M12 4v16M8 7v10M16 7v10M4 10v4M20 10v4"
+										stroke="currentColor"
+										stroke-width="1.6"
+										stroke-linecap="round"
+									/>
+								</svg>
+							</span>
+							Голосовые сообщения
+						</li>
+						<li>
+							<span class="pt-auth__aside-ico">
+								<svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+									<circle cx="9" cy="9" r="3.2" stroke="currentColor" stroke-width="1.6" />
+									<path
+										d="M3.5 19c.6-3 2.8-4.6 5.5-4.6S14 16 14.6 19M16 6.4a3 3 0 0 1 0 5.6M18 14.6c2 .6 3.2 2.1 3.6 4.4"
+										stroke="currentColor"
+										stroke-width="1.6"
+										stroke-linecap="round"
+									/>
+								</svg>
+							</span>
+							Друзья и компании
+						</li>
+					</ul>
+				</aside>
+
+				<!-- Правая часть: одна панель, два режима -->
+				<div class="pt-auth__main">
+					<div class="pt-auth__top">
+						<div
+							class="pt-auth__tabs"
+							role="tablist"
+							aria-label="Режим доступа к аккаунту"
+							data-pt-auth-tabs
+						>
+							<span class="pt-auth__tabs-thumb" aria-hidden="true"></span>
+							<button
+								class="pt-auth__tab is-active"
+								type="button"
+								role="tab"
+								id="ptAuthTabLogin"
+								aria-controls="ptAuthPanelLogin"
+								aria-selected="true"
+								data-pt-auth-mode="login"
+							>
+								Вход
+							</button>
+							<button
+								class="pt-auth__tab"
+								type="button"
+								role="tab"
+								id="ptAuthTabRegister"
+								aria-controls="ptAuthPanelRegister"
+								aria-selected="false"
+								tabindex="-1"
+								data-pt-auth-mode="register"
+							>
+								Регистрация
+							</button>
+						</div>
+						<button
+							class="pt-auth__close"
+							type="button"
+							data-pt-auth-close
+							aria-label="Закрыть окно"
+						>
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="M6 6l12 12M18 6 6 18"
+									stroke="currentColor"
+									stroke-width="1.9"
+									stroke-linecap="round"
+								/>
+							</svg>
+						</button>
+					</div>
+
+					<div class="pt-auth__scroll" data-pt-auth-scroll>
+						<div class="pt-auth__viewport" data-pt-auth-viewport>
+							<!-- РЕЖИМ 1 · АВТОРИЗАЦИЯ -->
+							<section
+								class="pt-auth__panel is-active"
+								id="ptAuthPanelLogin"
+								role="tabpanel"
+								aria-labelledby="ptAuthTabLogin"
+								data-pt-auth-panel="login"
+							>
+								<h2 class="pt-auth__title" id="ptAuthTitleLogin">С возвращением!</h2>
+								<p class="pt-auth__subtitle">
+									Войди в свой аккаунт PipirkaTalk и продолжи общение.
+								</p>
+
+								<form class="pt-auth__form" data-pt-auth-form="login" novalidate>
+									<div class="pt-auth__field" data-field="identifier">
+										<label class="pt-auth__label" for="ptAuthIdentifier">Логин или Email</label>
+										<div class="pt-auth__control">
+											<span class="pt-auth__icon" aria-hidden="true">
+												<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+													<circle
+														cx="12"
+														cy="8.5"
+														r="3.6"
+														stroke="currentColor"
+														stroke-width="1.6"
+													/>
+													<path
+														d="M4.8 20c.8-3.6 3.6-5.6 7.2-5.6s6.4 2 7.2 5.6"
+														stroke="currentColor"
+														stroke-width="1.6"
+														stroke-linecap="round"
+													/>
+												</svg>
+											</span>
+											<input
+												class="pt-auth__input"
+												id="ptAuthIdentifier"
+												name="identifier"
+												type="text"
+												autocomplete="username"
+												spellcheck="false"
+												placeholder="anya или anya@mail.ru"
+												aria-describedby="ptAuthIdentifierErr"
+											/>
+											<button
+												class="pt-auth__clear"
+												type="button"
+												data-clear
+												hidden
+												aria-label="Очистить поле"
+											>
+												<svg
+													width="12"
+													height="12"
+													viewBox="0 0 24 24"
+													fill="none"
+													aria-hidden="true"
+												>
+													<path
+														d="M6 6l12 12M18 6 6 18"
+														stroke="currentColor"
+														stroke-width="2.2"
+														stroke-linecap="round"
+													/>
+												</svg>
+											</button>
+										</div>
+										<p
+											class="pt-auth__error"
+											id="ptAuthIdentifierErr"
+											data-error
+											aria-live="polite"
+										></p>
+									</div>
+
+									<div class="pt-auth__field" data-field="password">
+										<label class="pt-auth__label" for="ptAuthPassword">Пароль</label>
+										<div class="pt-auth__control">
+											<span class="pt-auth__icon" aria-hidden="true">
+												<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+													<rect
+														x="4.5"
+														y="10.5"
+														width="15"
+														height="9.5"
+														rx="2.6"
+														stroke="currentColor"
+														stroke-width="1.6"
+													/>
+													<path
+														d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"
+														stroke="currentColor"
+														stroke-width="1.6"
+														stroke-linecap="round"
+													/>
+												</svg>
+											</span>
+											<input
+												class="pt-auth__input"
+												id="ptAuthPassword"
+												name="password"
+												type="password"
+												autocomplete="current-password"
+												placeholder="Введите пароль"
+												aria-describedby="ptAuthPasswordErr"
+											/>
+											<button
+												class="pt-auth__eye"
+												type="button"
+												data-toggle-password
+												aria-pressed="false"
+												aria-label="Показать пароль"
+											>
+												<svg
+													class="pt-auth__eye-on"
+													width="16"
+													height="16"
+													viewBox="0 0 24 24"
+													fill="none"
+													aria-hidden="true"
+												>
+													<path
+														d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"
+														stroke="currentColor"
+														stroke-width="1.6"
+														stroke-linejoin="round"
+													/>
+													<circle
+														cx="12"
+														cy="12"
+														r="3.1"
+														stroke="currentColor"
+														stroke-width="1.6"
+													/>
+												</svg>
+												<svg
+													class="pt-auth__eye-off"
+													width="16"
+													height="16"
+													viewBox="0 0 24 24"
+													fill="none"
+													aria-hidden="true"
+												>
+													<path
+														d="M4 4l16 16M9.6 9.7A3.1 3.1 0 0 0 12 15.1c.8 0 1.6-.3 2.2-.9M6.4 6.9C3.9 8.6 2.5 12 2.5 12s3.5 6.2 9.5 6.2c1.7 0 3.2-.5 4.4-1.2M18.6 15C20.6 13.4 21.5 12 21.5 12S18 5.8 12 5.8c-.7 0-1.4.1-2 .2"
+														stroke="currentColor"
+														stroke-width="1.6"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+													/>
+												</svg>
+											</button>
+										</div>
+										<p
+											class="pt-auth__error"
+											id="ptAuthPasswordErr"
+											data-error
+											aria-live="polite"
+										></p>
+									</div>
+
+									<div class="pt-auth__row pt-auth__row--between">
+										<label class="pt-auth__check">
+											<input type="checkbox" name="remember" />
+											<span class="pt-auth__box" aria-hidden="true">
+												<svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+													<path
+														d="m5 12.5 4.5 4.5L19 7.5"
+														stroke="currentColor"
+														stroke-width="3"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+													/>
+												</svg>
+											</span>
+											<span class="pt-auth__check-text">Запомнить меня</span>
+										</label>
+										<button class="pt-auth__link" type="button" data-pt-auth-forgot>
+											Забыли пароль?
+										</button>
+									</div>
+
+									<div class="pt-auth__submit btn-wrap btn-wrap--full">
+										<span class="btn-wrap__halo" aria-hidden="true"></span>
+										<span class="btn-wrap__halo btn-wrap__halo--mirrored" aria-hidden="true"></span>
+										<button
+											class="btn btn--primary btn--md btn--full"
+											type="submit"
+											data-btn
+											data-pt-auth-submit
+										>
+											<span class="btn__glow" data-glow aria-hidden="true">
+												<span class="btn__blob btn__blob--deep"></span>
+												<span class="btn__blob btn__blob--core"></span>
+												<span class="btn__blob btn__blob--halo"></span>
+											</span>
+											<span class="pt-auth__spin" aria-hidden="true"></span>
+											<span class="btn__label" data-pt-auth-submit-label>Войти</span>
+											<svg
+												class="btn__arrow"
+												xmlns="http://www.w3.org/2000/svg"
+												fill="none"
+												viewBox="0 0 17 9"
+												aria-hidden="true"
+											>
+												<path
+													fill="currentColor"
+													fill-rule="evenodd"
+													d="m12.495 0 4.495 4.495-4.495 4.495-.99-.99 2.805-2.805H0v-1.4h14.31L11.505.99z"
+													clip-rule="evenodd"
+												></path>
+											</svg>
+										</button>
+									</div>
+								</form>
+
+								<p class="pt-auth__switch">
+									Нет аккаунта?
+									<button class="pt-auth__switch-btn" type="button" data-pt-auth-mode="register">
+										Зарегистрироваться
+									</button>
+								</p>
+							</section>
+
+							<!-- РЕЖИМ 2 · РЕГИСТРАЦИЯ -->
+							<section
+								class="pt-auth__panel"
+								id="ptAuthPanelRegister"
+								role="tabpanel"
+								aria-labelledby="ptAuthTabRegister"
+								data-pt-auth-panel="register"
+								aria-hidden="true"
+							>
+								<h2 class="pt-auth__title" id="ptAuthTitleRegister">Создай свой аккаунт</h2>
+								<p class="pt-auth__subtitle">
+									Присоединяйся к PipirkaTalk и открывай новые возможности общения.
+								</p>
+
+								<form class="pt-auth__form" data-pt-auth-form="register" novalidate>
+									<div class="pt-auth__grid">
+										<div class="pt-auth__field" data-field="firstName">
+											<label class="pt-auth__label" for="ptAuthFirst">Имя</label>
+											<div class="pt-auth__control">
+												<input
+													class="pt-auth__input pt-auth__input--plain"
+													id="ptAuthFirst"
+													name="firstName"
+													type="text"
+													autocomplete="given-name"
+													placeholder="Аня"
+													aria-describedby="ptAuthFirstErr"
+												/>
+											</div>
+											<p
+												class="pt-auth__error"
+												id="ptAuthFirstErr"
+												data-error
+												aria-live="polite"
+											></p>
+										</div>
+										<div class="pt-auth__field" data-field="lastName">
+											<label class="pt-auth__label" for="ptAuthLast">Фамилия</label>
+											<div class="pt-auth__control">
+												<input
+													class="pt-auth__input pt-auth__input--plain"
+													id="ptAuthLast"
+													name="lastName"
+													type="text"
+													autocomplete="family-name"
+													placeholder="Соколова"
+													aria-describedby="ptAuthLastErr"
+												/>
+											</div>
+											<p
+												class="pt-auth__error"
+												id="ptAuthLastErr"
+												data-error
+												aria-live="polite"
+											></p>
+										</div>
+									</div>
+
+									<div class="pt-auth__field" data-field="middleName">
+										<label class="pt-auth__label" for="ptAuthMiddle">
+											Отчество
+											<span class="pt-auth__opt">необязательно</span>
+										</label>
+										<div class="pt-auth__control">
+											<input
+												class="pt-auth__input pt-auth__input--plain"
+												id="ptAuthMiddle"
+												name="middleName"
+												type="text"
+												autocomplete="additional-name"
+												placeholder="Можно оставить пустым"
+												aria-describedby="ptAuthMiddleErr"
+											/>
+										</div>
+										<p
+											class="pt-auth__error"
+											id="ptAuthMiddleErr"
+											data-error
+											aria-live="polite"
+										></p>
+									</div>
+
+									<div class="pt-auth__field" data-field="username">
+										<label class="pt-auth__label" for="ptAuthUsername">Логин</label>
+										<div class="pt-auth__control">
+											<span class="pt-auth__icon pt-auth__icon--at" aria-hidden="true">@</span>
+											<input
+												class="pt-auth__input"
+												id="ptAuthUsername"
+												name="username"
+												type="text"
+												autocomplete="username"
+												spellcheck="false"
+												placeholder="anya.sokolova"
+												aria-describedby="ptAuthUsernameHint ptAuthUsernameErr"
+											/>
+											<button
+												class="pt-auth__clear"
+												type="button"
+												data-clear
+												hidden
+												aria-label="Очистить поле"
+											>
+												<svg
+													width="12"
+													height="12"
+													viewBox="0 0 24 24"
+													fill="none"
+													aria-hidden="true"
+												>
+													<path
+														d="M6 6l12 12M18 6 6 18"
+														stroke="currentColor"
+														stroke-width="2.2"
+														stroke-linecap="round"
+													/>
+												</svg>
+											</button>
+										</div>
+										<p class="pt-auth__hint" id="ptAuthUsernameHint">
+											3–20 символов: латиница, цифры, точка, дефис, подчёркивание.
+										</p>
+										<p
+											class="pt-auth__error"
+											id="ptAuthUsernameErr"
+											data-error
+											aria-live="polite"
+										></p>
+									</div>
+
+									<div class="pt-auth__field" data-field="password">
+										<label class="pt-auth__label" for="ptAuthRegPassword">Пароль</label>
+										<div class="pt-auth__control">
+											<span class="pt-auth__icon" aria-hidden="true">
+												<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+													<rect
+														x="4.5"
+														y="10.5"
+														width="15"
+														height="9.5"
+														rx="2.6"
+														stroke="currentColor"
+														stroke-width="1.6"
+													/>
+													<path
+														d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"
+														stroke="currentColor"
+														stroke-width="1.6"
+														stroke-linecap="round"
+													/>
+												</svg>
+											</span>
+											<input
+												class="pt-auth__input"
+												id="ptAuthRegPassword"
+												name="password"
+												type="password"
+												autocomplete="new-password"
+												placeholder="Придумайте пароль"
+												aria-describedby="ptAuthReq ptAuthRegPasswordErr"
+											/>
+											<button
+												class="pt-auth__eye"
+												type="button"
+												data-toggle-password
+												aria-pressed="false"
+												aria-label="Показать пароль"
+											>
+												<svg
+													class="pt-auth__eye-on"
+													width="16"
+													height="16"
+													viewBox="0 0 24 24"
+													fill="none"
+													aria-hidden="true"
+												>
+													<path
+														d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"
+														stroke="currentColor"
+														stroke-width="1.6"
+														stroke-linejoin="round"
+													/>
+													<circle
+														cx="12"
+														cy="12"
+														r="3.1"
+														stroke="currentColor"
+														stroke-width="1.6"
+													/>
+												</svg>
+												<svg
+													class="pt-auth__eye-off"
+													width="16"
+													height="16"
+													viewBox="0 0 24 24"
+													fill="none"
+													aria-hidden="true"
+												>
+													<path
+														d="M4 4l16 16M9.6 9.7A3.1 3.1 0 0 0 12 15.1c.8 0 1.6-.3 2.2-.9M6.4 6.9C3.9 8.6 2.5 12 2.5 12s3.5 6.2 9.5 6.2c1.7 0 3.2-.5 4.4-1.2M18.6 15C20.6 13.4 21.5 12 21.5 12S18 5.8 12 5.8c-.7 0-1.4.1-2 .2"
+														stroke="currentColor"
+														stroke-width="1.6"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+													/>
+												</svg>
+											</button>
+										</div>
+
+										<div class="pt-auth__meter" data-pt-auth-meter aria-hidden="true">
+											<span></span>
+											<span></span>
+											<span></span>
+											<span></span>
+										</div>
+										<ul class="pt-auth__req" id="ptAuthReq" data-pt-auth-req>
+											<li data-req="len">
+												<i aria-hidden="true"></i>
+												8+ символов
+											</li>
+											<li data-req="letter">
+												<i aria-hidden="true"></i>
+												Буква
+											</li>
+											<li data-req="digit">
+												<i aria-hidden="true"></i>
+												Цифра
+											</li>
+											<li data-req="special" class="pt-auth__req--soft">
+												<i aria-hidden="true"></i>
+												Спецсимвол — надёжнее
+											</li>
+										</ul>
+										<p
+											class="pt-auth__error"
+											id="ptAuthRegPasswordErr"
+											data-error
+											aria-live="polite"
+										></p>
+									</div>
+
+									<div class="pt-auth__field" data-field="email">
+										<label class="pt-auth__label" for="ptAuthEmail">Email</label>
+										<div class="pt-auth__control">
+											<span class="pt-auth__icon" aria-hidden="true">
+												<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+													<rect
+														x="3"
+														y="5.5"
+														width="18"
+														height="13"
+														rx="3"
+														stroke="currentColor"
+														stroke-width="1.6"
+													/>
+													<path
+														d="m4.5 8.5 6.4 4.3c.7.5 1.5.5 2.2 0l6.4-4.3"
+														stroke="currentColor"
+														stroke-width="1.6"
+														stroke-linecap="round"
+													/>
+												</svg>
+											</span>
+											<input
+												class="pt-auth__input"
+												id="ptAuthEmail"
+												name="email"
+												type="email"
+												autocomplete="email"
+												spellcheck="false"
+												placeholder="anya@mail.ru"
+												aria-describedby="ptAuthEmailErr"
+											/>
+											<button
+												class="pt-auth__clear"
+												type="button"
+												data-clear
+												hidden
+												aria-label="Очистить поле"
+											>
+												<svg
+													width="12"
+													height="12"
+													viewBox="0 0 24 24"
+													fill="none"
+													aria-hidden="true"
+												>
+													<path
+														d="M6 6l12 12M18 6 6 18"
+														stroke="currentColor"
+														stroke-width="2.2"
+														stroke-linecap="round"
+													/>
+												</svg>
+											</button>
+										</div>
+										<p class="pt-auth__error" id="ptAuthEmailErr" data-error aria-live="polite"></p>
+									</div>
+
+									<div class="pt-auth__field pt-auth__field--check" data-field="consent">
+										<label class="pt-auth__check pt-auth__check--wide">
+											<input type="checkbox" name="consent" aria-describedby="ptAuthConsentErr" />
+											<span class="pt-auth__box" aria-hidden="true">
+												<svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+													<path
+														d="m5 12.5 4.5 4.5L19 7.5"
+														stroke="currentColor"
+														stroke-width="3"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+													/>
+												</svg>
+											</span>
+											<span class="pt-auth__check-text">
+												Подтверждаю согласие
+												<span data-pt-auth-terms>с условиями использования</span>
+											</span>
+										</label>
+										<p
+											class="pt-auth__error"
+											id="ptAuthConsentErr"
+											data-error
+											aria-live="polite"
+										></p>
+									</div>
+
+									<div class="pt-auth__submit btn-wrap btn-wrap--full">
+										<span class="btn-wrap__halo" aria-hidden="true"></span>
+										<span class="btn-wrap__halo btn-wrap__halo--mirrored" aria-hidden="true"></span>
+										<button
+											class="btn btn--primary btn--md btn--full"
+											type="submit"
+											data-btn
+											data-pt-auth-submit
+										>
+											<span class="btn__glow" data-glow aria-hidden="true">
+												<span class="btn__blob btn__blob--deep"></span>
+												<span class="btn__blob btn__blob--core"></span>
+												<span class="btn__blob btn__blob--halo"></span>
+											</span>
+											<span class="pt-auth__spin" aria-hidden="true"></span>
+											<span class="btn__label" data-pt-auth-submit-label>Зарегистрироваться</span>
+											<svg
+												class="btn__arrow"
+												xmlns="http://www.w3.org/2000/svg"
+												fill="none"
+												viewBox="0 0 17 9"
+												aria-hidden="true"
+											>
+												<path
+													fill="currentColor"
+													fill-rule="evenodd"
+													d="m12.495 0 4.495 4.495-4.495 4.495-.99-.99 2.805-2.805H0v-1.4h14.31L11.505.99z"
+													clip-rule="evenodd"
+												></path>
+											</svg>
+										</button>
+									</div>
+								</form>
+
+								<p class="pt-auth__switch">
+									Уже есть аккаунт?
+									<button class="pt-auth__switch-btn" type="button" data-pt-auth-mode="login">
+										Войти
+									</button>
+								</p>
+							</section>
+						</div>
+
+						<p class="pt-auth__notice" data-pt-auth-notice role="status" aria-live="polite"></p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="../assets/js/modules/header.js" defer></script>
+		<script src="../assets/js/section/beyond.js" defer></script>
+		<script src="../assets/js/modules/footer.js" defer></script>
+		<script src="../assets/js/modules/modal.js" defer></script>
+		<script src="../assets/js/modules/page-transition.js" defer></script>
+		<script src="../assets/js/modules/back-to-top.js" defer></script>
+	</body>
+</html>

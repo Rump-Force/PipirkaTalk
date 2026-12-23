@@ -49,6 +49,7 @@
 		<link rel="stylesheet" href="../assets/css/components/modal.css" />
 		<link rel="stylesheet" href="../assets/css/pages/contacts-feedback.css" />
 		<link rel="stylesheet" href="../assets/css/components/page-transition.css" />
+		<link rel="stylesheet" href="../assets/css/components/back-to-top.css" />
 		<script>
 			;(() => {
 				try {
@@ -90,7 +91,7 @@
 							<span>Главная</span>
 							<span class="nav__underline" aria-hidden="true"></span>
 						</a>
-						<a href="../#features" class="nav__link">
+						<a href="../pages/features.html" class="nav__link">
 							<span>Возможности</span>
 							<span class="nav__underline" aria-hidden="true"></span>
 						</a>
@@ -241,6 +242,7 @@
 
 		<main class="pt-contacts" id="main" data-pt-contacts>
 			<!-- ================= HERO (сохранён, кнопки удалены) ================= -->
+			<!--
 			<section class="pt-contacts__hero" aria-labelledby="ptContactsTitle">
 				<span class="pt-contacts__aura pt-contacts__aura--a" aria-hidden="true"></span>
 				<span class="pt-contacts__aura pt-contacts__aura--b" aria-hidden="true"></span>
@@ -295,8 +297,10 @@
 					</div>
 				</div>
 			</section>
+			-->
 
 			<!-- ================= 01 · СПОСОБЫ СВЯЗИ ================= -->
+			<!--
 			<section class="pt-contacts__ways" aria-labelledby="ptWaysTitle">
 				<div class="pt-contacts__inner">
 					<header class="pt-contacts__head" data-pt-reveal>
@@ -309,7 +313,6 @@
 					</header>
 
 					<div class="pt-contacts__bento">
-						<!-- Крупная панель -->
 						<article
 							class="pt-contacts__way pt-contacts__way--general"
 							data-pt-reveal
@@ -346,7 +349,6 @@
 							</div>
 						</article>
 
-						<!-- Горизонтальная панель -->
 						<article
 							class="pt-contacts__way pt-contacts__way--support"
 							data-pt-reveal
@@ -395,7 +397,6 @@
 							</div>
 						</article>
 
-						<!-- Компактные панели -->
 						<article
 							class="pt-contacts__way pt-contacts__way--ideas"
 							data-pt-reveal
@@ -462,8 +463,10 @@
 					</p>
 				</div>
 			</section>
+			-->
 
 			<!-- ================= 02 · ИДЕИ (светлая секция) ================= -->
+			<!--
 			<section class="pt-contacts__idea" aria-labelledby="ptIdeaTitle">
 				<span class="pt-contacts__seam" aria-hidden="true"></span>
 				<div class="pt-contacts__inner pt-contacts__idea-inner">
@@ -509,8 +512,10 @@
 					</div>
 				</div>
 			</section>
+			-->
 
 			<!-- ================= 03 · ПРОБЛЕМА ================= -->
+			<!--
 			<section class="pt-contacts__issue" aria-labelledby="ptIssueTitle">
 				<div class="pt-contacts__inner pt-contacts__issue-inner">
 					<div class="pt-contacts__issue-art" data-pt-reveal aria-hidden="true">
@@ -589,16 +594,17 @@
 					</div>
 				</div>
 			</section>
+			-->
 
 			<!-- ================= 04 · ОБРАТНАЯ СВЯЗЬ ================= -->
 			<section class="pt-contacts__feedback" id="feedback" aria-labelledby="ptContactsFeedbackTitle">
 				<div class="pt-contacts__inner pt-contacts__feedback-inner">
 					<div class="pt-contacts__feedback-text" data-pt-reveal>
 						<p class="pt-contacts__eyebrow">ОБРАТНАЯ СВЯЗЬ · PIPIRKATALK</p>
-						<h2 class="pt-contacts__h2" id="ptContactsFeedbackTitle">
+						<h1 class="pt-contacts__h2" id="ptContactsFeedbackTitle">
 							Напишите
 							<span class="pt-contacts__grad">автору</span>
-						</h2>
+						</h1>
 						<p class="pt-contacts__sub">
 							Нашли баг, придумали идею или хотите заказать похожую программу? Расскажите —
 							каждое сообщение помогает PipirkaTalk становиться лучше.
@@ -1018,8 +1024,7 @@
 					<div class="pt-footer__brand">
 						<a
 							class="pt-footer__brand-link"
-							href="#home"
-							data-pt-link="home"
+							href="../index.html"
 							aria-label="PipirkaTalk — на главную"
 						>
 							<span class="pt-footer__logo">
@@ -1132,57 +1137,20 @@
 						<nav class="pt-footer__col" aria-labelledby="ptFooterNav">
 							<h2 class="pt-footer__col-title" id="ptFooterNav">Навигация</h2>
 							<ul class="pt-footer__list">
-								<li><a class="pt-footer__link" href="#home" data-pt-link="home">Главная</a></li>
-								<li>
-									<a class="pt-footer__link" href="#features" data-pt-link="features">
-										Возможности
-									</a>
-								</li>
-								<li><a class="pt-footer__link" href="#about" data-pt-link="about">О проекте</a></li>
-								<li>
-									<a href="../pages/contacts.html" class="pt-footer__link" >Контакты</a>
-								</li>
+								<li><a class="pt-footer__link" href="../index.html">Главная</a></li>
+								<li><a class="pt-footer__link" href="../pages/features.html">Возможности</a></li>
+								<li><a class="pt-footer__link" href="../pages/about.html">О проекте</a></li>
+								<li><a class="pt-footer__link" href="../pages/contacts.html">Контакты</a></li>
 							</ul>
 						</nav>
 
 						<nav class="pt-footer__col" aria-labelledby="ptFooterFeatures">
 							<h2 class="pt-footer__col-title" id="ptFooterFeatures">Возможности</h2>
 							<ul class="pt-footer__list">
-								<li>
-									<a
-										class="pt-footer__link"
-										data-pt-link="personal"
-										aria-disabled="true"
-										tabindex="0"
-									>
-										Личные сообщения
-									</a>
-								</li>
-								<li>
-									<a class="pt-footer__link" data-pt-link="voice" aria-disabled="true" tabindex="0">
-										Голосовые сообщения
-									</a>
-								</li>
-								<li>
-									<a
-										class="pt-footer__link"
-										data-pt-link="friends"
-										aria-disabled="true"
-										tabindex="0"
-									>
-										Друзья
-									</a>
-								</li>
-								<li>
-									<a
-										class="pt-footer__link"
-										data-pt-link="groups"
-										aria-disabled="true"
-										tabindex="0"
-									>
-										Групповые чаты
-									</a>
-								</li>
+								<li><a class="pt-footer__link" href="../pages/features.html#chat">Личные сообщения</a></li>
+								<li><a class="pt-footer__link" href="../pages/features.html#voice">Голосовые сообщения</a></li>
+								<li><a class="pt-footer__link" href="../pages/features.html#people">Друзья</a></li>
+								<li><a class="pt-footer__link" href="../pages/features.html#groups">Групповые чаты</a></li>
 							</ul>
 						</nav>
 
@@ -1212,9 +1180,8 @@
 							</ul>
 						</nav>
 					</div>
-				</div>
 
-				<!-- Нижняя часть -->
+								<!-- Нижняя часть -->
 				<div class="pt-footer__bottom">
 					<p class="pt-footer__note" data-pt-note role="status" aria-live="polite"></p>
 					<hr class="pt-footer__divider" />
@@ -2000,5 +1967,6 @@
 		<script src="../assets/js/modules/footer.js" defer></script>
 		<script src="../assets/js/modules/modal.js" defer></script>
 		<script src="../assets/js/modules/page-transition.js" defer></script>
+		<script src="../assets/js/modules/back-to-top.js" defer></script>
 	</body>
 </html>
