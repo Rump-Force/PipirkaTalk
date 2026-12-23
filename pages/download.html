@@ -1,9 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Главная</title>
+		<title>Скачать PipirkaTalk для Windows и Android</title>
+		<meta
+			name="description"
+			content="Скачайте PipirkaTalk для Windows и Android и оставайтесь на связи с близкими — дома, в дороге и на работе."
+		/>
+		<link rel="canonical" href="https://rump-force.github.io/PipirkaTalk/pages/download.html" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="PipirkaTalk" />
+		<meta property="og:locale" content="ru_RU" />
+		<meta property="og:title" content="Скачать PipirkaTalk для Windows и Android" />
+		<meta
+			property="og:description"
+			content="Скачайте PipirkaTalk для Windows и Android и оставайтесь на связи с близкими — дома, в дороге и на работе."
+		/>
+		<meta property="og:url" content="https://rump-force.github.io/PipirkaTalk/pages/download.html" />
+		<meta property="og:image" content="https://rump-force.github.io/PipirkaTalk/assets/img/og/og-download.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="PipirkaTalk — будь на связи всегда" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Скачать PipirkaTalk для Windows и Android" />
+		<meta
+			name="twitter:description"
+			content="Скачайте PipirkaTalk для Windows и Android и оставайтесь на связи с близкими — дома, в дороге и на работе."
+		/>
+		<meta name="twitter:image" content="https://rump-force.github.io/PipirkaTalk/assets/img/og/og-download.png" />
 		<link rel="icon" href="../assets/img/icons/PipirkaTalk.ico" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +47,20 @@
 		<link rel="stylesheet" href="../assets/css/layout/footer.css" />
 		<!--Подвал -->
 		<link rel="stylesheet" href="../assets/css/components/modal.css" />
+		<link rel="stylesheet" href="../assets/css/components/page-transition.css" />
+		<script>
+			;(() => {
+				try {
+					if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+					if (sessionStorage.getItem('pt_page_transition') === '1') {
+						sessionStorage.removeItem('pt_page_transition')
+						const root = document.documentElement
+						root.classList.add('pt-page-pending')
+						window.setTimeout(() => root.classList.remove('pt-page-pending'), 1800)
+					}
+				} catch (_) {}
+			})()
+		</script>
 	</head>
 
 	<body>
@@ -2119,5 +2159,6 @@
 		<script src="../assets/js/pages/download.js" defer></script>
 		<script src="../assets/js/modules/footer.js" defer></script>
 		<script src="../assets/js/modules/modal.js" defer></script>
+		<script src="../assets/js/modules/page-transition.js" defer></script>
 	</body>
 </html>

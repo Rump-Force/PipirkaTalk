@@ -1,0 +1,376 @@
+/* ==========================================================================
+   PipirkaTalk — Page Transition
+   Плавная смена страниц: контент растворяется в размытии, фиолетовая штора
+   поднимается, а на новой странице открывается занавес и контент возвращается
+   из размытия. Уважает prefers-reduced-motion и не мешает модалкам/шапке.
+   ========================================================================== */
+
+:root {
+	--pt-tr-blur-in: 16px;
+	--pt-tr-blur-out: 14px;
+}
+
+/* ================= СОСТОЯНИЕ ОЖИДАНИЯ (до инициализации JS) ================= */
+html.pt-page-pending .page > .header,
+html.pt-page-pending body > main,
+html.pt-page-pending body > section,
+html.pt-page-pending .pt-footer {
+	opacity: 0;
+}
+
+/* ================= УХОД СО СТРАНИЦЫ ================= */
+html.pt-page-leaving body > main,
+html.pt-page-leaving body > section,
+html.pt-page-leaving .pt-footer {
+	animation: pt-page-out 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
+	pointer-events: none;
+	will-change: transform, opacity, filter;
+}
+
+html.pt-page-leaving .page > .header {
+	animation: pt-page-fade-out 360ms ease both;
+	pointer-events: none;
+}
+
+/* ================= ПОЯВЛЕНИЕ НОВОЙ СТРАНИЦЫ ================= */
+html.pt-page-entering body > main,
+html.pt-page-entering body > section,
+html.pt-page-entering .pt-footer {
+	animation: pt-page-in 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+	will-change: transform, opacity, filter;
+}
+
+html.pt-page-entering .page > .header {
+	animation: pt-page-fade-in 560ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+@keyframes pt-page-out {
+	0% {
+		opacity: 1;
+		filter: blur(0px);
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+
+	100% {
+		opacity: 0;
+		filter: blur(var(--pt-tr-blur-out));
+		transform: translate3d(0, -14px, 0) scale(0.985);
+	}
+}
+
+@keyframes pt-page-in {
+	0% {
+		opacity: 0;
+		filter: blur(var(--pt-tr-blur-in));
+		transform: translate3d(0, 18px, 0) scale(1.015);
+	}
+
+	55% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 1;
+		filter: blur(0px);
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+}
+
+@keyframes pt-page-fade-out {
+	0% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes pt-page-fade-in {
+	0% {
+		opacity: 0;
+	}
+
+	100% {
+		opacity: 1;
+	}
+}
+
+/* ================= ОВЕРЛЕЙ-ШТОРА ================= */
+.pt-transition {
+	position: fixed;
+	inset: 0;
+	z-index: 1400;
+	display: grid;
+	place-items: center;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.pt-transition.is-active {
+	visibility: visible;
+	pointer-events: auto;
+}
+
+.pt-transition__curtain {
+	position: absolute;
+	inset: -1px;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	background:
+		radial-gradient(60% 50% at 50% 40%, rgba(124, 58, 237, 0.42), transparent 68%),
+		radial-gradient(42% 40% at 84% 80%, rgba(217, 70, 239, 0.2), transparent 70%),
+		radial-gradient(38% 36% at 12% 16%, rgba(99, 102, 241, 0.22), transparent 72%),
+		linear-gradient(160deg, #0c0a1c 0%, #080711 56%, #0b0918 100%);
+	clip-path: inset(100% 0 0 0);
+	transition: clip-path 560ms cubic-bezier(0.76, 0, 0.24, 1);
+	will-change: clip-path;
+}
+
+.pt-transition__curtain::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(196, 181, 253, 0.92),
+		rgba(217, 70, 239, 0.86),
+		rgba(196, 181, 253, 0.92),
+		transparent
+	);
+	box-shadow: 0 0 28px 6px rgba(139, 92, 246, 0.5);
+}
+
+.pt-transition__curtain::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+	background-size: 26px 26px;
+	opacity: 0.35;
+	-webkit-mask-image: radial-gradient(60% 60% at 50% 50%, #000, transparent 78%);
+	mask-image: radial-gradient(60% 60% at 50% 50%, #000, transparent 78%);
+}
+
+.pt-transition.is-covering .pt-transition__curtain {
+	clip-path: inset(0 0 0 0);
+}
+
+.pt-transition.is-revealing .pt-transition__curtain {
+	clip-path: inset(0 0 100% 0);
+	transition-duration: 760ms;
+}
+
+.pt-transition.is-instant .pt-transition__curtain {
+	transition: none !important;
+}
+
+/* ================= СОДЕРЖИМОЕ ШТОРЫ ================= */
+.pt-transition__content {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	padding: 24px;
+	text-align: center;
+	color: #f4f2fb;
+	opacity: 0;
+	transform: translateY(20px) scale(0.94);
+	transition:
+		opacity 300ms ease,
+		transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pt-transition.is-covering .pt-transition__content {
+	opacity: 1;
+	transform: none;
+	transition-delay: 170ms;
+}
+
+.pt-transition.is-revealing .pt-transition__content {
+	opacity: 0;
+	transform: translateY(-20px) scale(0.97);
+	transition-duration: 260ms;
+	transition-delay: 0s;
+}
+
+.pt-transition__mark {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 76px;
+	height: 76px;
+}
+
+.pt-transition__ring {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	color: #a78bfa;
+	animation: pt-transition-spin 5.5s linear infinite;
+}
+
+.pt-transition__badge {
+	width: 50px;
+	height: 50px;
+	filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.55));
+	animation: pt-transition-breathe 2.4s ease-in-out infinite;
+}
+
+.pt-transition__word {
+	font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-size: clamp(1.3rem, 1rem + 1.2vw, 1.8rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1;
+}
+
+.pt-transition__accent {
+	background: linear-gradient(120deg, #c4b5fd 0%, #e879f9 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.pt-transition__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	border: 1px solid rgba(196, 181, 253, 0.2);
+	background: rgba(10, 8, 22, 0.55);
+	font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 11px;
+	line-height: 1;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: rgba(226, 217, 255, 0.82);
+}
+
+.pt-transition__label::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #a78bfa;
+	box-shadow: 0 0 10px rgba(167, 139, 250, 0.9);
+	animation: pt-transition-pulse 1.4s ease-in-out infinite;
+}
+
+.pt-transition__beam {
+	position: relative;
+	width: 148px;
+	height: 2px;
+	border-radius: 999px;
+	overflow: hidden;
+	background: rgba(196, 181, 253, 0.14);
+}
+
+.pt-transition__beam span {
+	position: absolute;
+	inset: 0;
+	width: 44%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, transparent, #c4b5fd, #e879f9, transparent);
+	animation: pt-transition-beam 1.15s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes pt-transition-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes pt-transition-breathe {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+
+	50% {
+		transform: scale(1.06);
+	}
+}
+
+@keyframes pt-transition-pulse {
+	0%,
+	100% {
+		opacity: 0.45;
+		transform: scale(0.86);
+	}
+
+	50% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes pt-transition-beam {
+	0% {
+		transform: translateX(-120%);
+	}
+
+	100% {
+		transform: translateX(330%);
+	}
+}
+
+/* ================= АДАПТИВ ================= */
+@media (max-width: 700px) {
+	:root {
+		--pt-tr-blur-in: 10px;
+		--pt-tr-blur-out: 9px;
+	}
+
+	.pt-transition__mark {
+		width: 64px;
+		height: 64px;
+	}
+
+	.pt-transition__badge {
+		width: 42px;
+		height: 42px;
+	}
+}
+
+/* ================= REDUCED MOTION ================= */
+@media (prefers-reduced-motion: reduce) {
+	html.pt-page-pending .page > .header,
+	html.pt-page-pending body > main,
+	html.pt-page-pending body > section,
+	html.pt-page-pending .pt-footer {
+		opacity: 1;
+	}
+
+	html.pt-page-leaving body > main,
+	html.pt-page-leaving body > section,
+	html.pt-page-leaving .pt-footer,
+	html.pt-page-leaving .page > .header,
+	html.pt-page-entering body > main,
+	html.pt-page-entering body > section,
+	html.pt-page-entering .pt-footer,
+	html.pt-page-entering .page > .header {
+		animation: none !important;
+	}
+
+	.pt-transition {
+		display: none !important;
+	}
+
+	.pt-transition__ring,
+	.pt-transition__badge,
+	.pt-transition__label::before,
+	.pt-transition__beam span {
+		animation: none !important;
+	}
+}

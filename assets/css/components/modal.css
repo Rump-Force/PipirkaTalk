@@ -700,6 +700,10 @@ html.pt-auth-open body {
 	transition: color 0.22s ease, background-color 0.22s ease;
 }
 
+.pt-auth__clear[hidden] {
+	display: none;
+}
+
 .pt-auth__clear:hover,
 .pt-auth__eye:hover {
 	color: var(--a-lav-2);

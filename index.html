@@ -1,9 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Главная</title>
+		<title>PipirkaTalk — связь, которая не знает границ</title>
+		<meta
+			name="description"
+			content="PipirkaTalk — пространство для общения, где расстояние не мешает быть рядом. Скачайте мессенджер для Windows и Android."
+		/>
+		<link rel="canonical" href="https://rump-force.github.io/PipirkaTalk/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="PipirkaTalk" />
+		<meta property="og:locale" content="ru_RU" />
+		<meta property="og:title" content="PipirkaTalk — связь, которая не знает границ" />
+		<meta
+			property="og:description"
+			content="PipirkaTalk — пространство для общения, где расстояние не мешает быть рядом. Скачайте мессенджер для Windows и Android."
+		/>
+		<meta property="og:url" content="https://rump-force.github.io/PipirkaTalk/" />
+		<meta property="og:image" content="https://rump-force.github.io/PipirkaTalk/assets/img/og/og-home.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="PipirkaTalk — связь, которая не знает границ" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="PipirkaTalk — связь, которая не знает границ" />
+		<meta
+			name="twitter:description"
+			content="PipirkaTalk — пространство для общения, где расстояние не мешает быть рядом. Скачайте мессенджер для Windows и Android."
+		/>
+		<meta name="twitter:image" content="https://rump-force.github.io/PipirkaTalk/assets/img/og/og-home.png" />
 		<link rel="icon" href="assets/img/icons/PipirkaTalk.ico" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,6 +48,7 @@
 		<!--Подвал -->
 		<link rel="stylesheet" href="assets/css/components/modal.css" />
 		<link rel="stylesheet" href="assets/css/components/preloader.css" />
+		<link rel="stylesheet" href="assets/css/components/page-transition.css" />
 		<script>
 			;(() => {
 				try {
@@ -30,6 +57,19 @@
 					const cameFromInternalLink = sessionStorage.getItem('pt_internal_nav') === '1'
 					if (!isReload && cameFromInternalLink) {
 						document.documentElement.dataset.ptSkipPreloader = '1'
+					}
+				} catch (_) {}
+			})()
+		</script>
+		<script>
+			;(() => {
+				try {
+					if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+					if (sessionStorage.getItem('pt_page_transition') === '1') {
+						sessionStorage.removeItem('pt_page_transition')
+						const root = document.documentElement
+						root.classList.add('pt-page-pending')
+						window.setTimeout(() => root.classList.remove('pt-page-pending'), 1800)
 					}
 				} catch (_) {}
 			})()
@@ -362,19 +402,18 @@
 							<span class="btn-wrap__halo btn-wrap__halo--normal" aria-hidden="true"></span>
 							<span class="btn-wrap__halo btn-wrap__halo--mirrored" aria-hidden="true"></span>
 							<a
-								href="pipirkatalk://open"
+								href="assets/downloads/PipirkaTalk_Setup_2.2%201.exe"
+								download="PipirkaTalk-Setup.exe"
 								class="btn btn--primary btn--lg"
 								data-btn="true"
 								data-testid="hero-start-btn"
-								data-launch-url="pipirkatalk://open"
-								data-download-url="downloads/PipirkaTalk-Setup.exe"
 							>
 								<span class="btn__glow" data-glow="true" aria-hidden="true">
 									<span class="btn__blob btn__blob--deep"></span>
 									<span class="btn__blob btn__blob--core"></span>
 									<span class="btn__blob btn__blob--halo"></span>
 								</span>
-								<span class="btn__label">Открыть PipirkaTalk</span>
+								<span class="btn__label">Скачать PipirkaTalk</span>
 								<svg
 									class="btn__arrow"
 									xmlns="http://www.w3.org/2000/svg"
@@ -1688,7 +1727,7 @@
 								</li>
 								<li><a class="pt-footer__link" href="#about" data-pt-link="about">О проекте</a></li>
 								<li>
-									<a href="contacts.html" class="pt-footer__link" tabindex="0">Контакты</a>
+									<a href="pages/contacts.html" class="pt-footer__link" tabindex="0">Контакты</a>
 								</li>
 							</ul>
 						</nav>
@@ -2554,5 +2593,6 @@
 		<script src="assets/js/modules/footer.js" defer></script>
 		<script src="assets/js/modules/modal.js" defer></script>
 		<script src="assets/js/modules/preloader.js"></script>
+		<script src="assets/js/modules/page-transition.js" defer></script>
 	</body>
 </html>

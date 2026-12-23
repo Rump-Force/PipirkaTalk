@@ -1,0 +1,307 @@
+/* ==========================================================================
+   Страница «Контакты» — форма обратной связи «Написать автору».
+   Использует визуальный язык модального окна .pt-auth, но живёт в потоке
+   страницы и подстраивается под её сетку и отступы.
+   ========================================================================== */
+
+.pt-contacts__feedback {
+	position: relative;
+	overflow: clip;
+	isolation: isolate;
+	padding-block: clamp(72px, 9vw, 124px) clamp(84px, 10vw, 140px);
+	background:
+		radial-gradient(64% 56% at 14% 22%, rgba(124, 58, 237, 0.22), transparent 66%),
+		radial-gradient(52% 46% at 92% 82%, rgba(217, 70, 239, 0.12), transparent 70%),
+		linear-gradient(180deg, #0b0918 0%, #0a0a12 100%);
+}
+
+.pt-contacts__feedback::before {
+	content: "";
+	position: absolute;
+	left: -8%;
+	top: 8%;
+	z-index: -1;
+	width: 44%;
+	height: 420px;
+	pointer-events: none;
+	filter: blur(70px);
+	background: radial-gradient(50% 50% at 50% 50%, rgba(124, 58, 237, 0.28), transparent 72%);
+}
+
+.pt-contacts__feedback::after {
+	content: "";
+	position: absolute;
+	right: -10%;
+	bottom: -18%;
+	z-index: -1;
+	width: 46%;
+	height: 420px;
+	pointer-events: none;
+	filter: blur(76px);
+	background: radial-gradient(50% 50% at 50% 50%, rgba(139, 92, 246, 0.18), transparent 72%);
+}
+
+.pt-contacts__feedback-inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+	gap: clamp(32px, 5vw, 72px);
+	align-items: center;
+}
+
+.pt-contacts__feedback-text {
+	max-width: 540px;
+}
+
+.pt-contacts__feedback-text .pt-contacts__sub {
+	margin-top: 18px;
+}
+
+.pt-contacts__feedback-points {
+	display: grid;
+	gap: 12px;
+	margin-top: 28px;
+}
+
+.pt-contacts__feedback-point {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	min-width: 0;
+	padding: 12px 14px;
+	border-radius: 14px;
+	border: 1px solid rgba(196, 181, 253, 0.12);
+	background: linear-gradient(180deg, rgba(20, 17, 39, 0.62), rgba(13, 11, 24, 0.46));
+	box-shadow: inset 0 1px 0 rgba(244, 242, 251, 0.04);
+	font-size: 13.5px;
+	line-height: 1.55;
+	color: var(--pt-text-2);
+}
+
+.pt-contacts__feedback-point strong {
+	color: var(--pt-text);
+	font-weight: 600;
+}
+
+.pt-contacts__feedback-ico {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	color: var(--pt-accent-2);
+	background: linear-gradient(150deg, rgba(167, 139, 250, 0.2), rgba(124, 58, 237, 0.08));
+	border: 1px solid rgba(196, 181, 253, 0.22);
+}
+
+.pt-contacts__feedback-card {
+	position: relative;
+	min-width: 0;
+	max-width: 580px;
+	width: 100%;
+	justify-self: end;
+}
+
+.pt-contacts__feedback-card::before {
+	content: "";
+	position: absolute;
+	inset: 8% -8%;
+	z-index: -1;
+	pointer-events: none;
+	filter: blur(56px);
+	background: radial-gradient(50% 50% at 50% 50%, rgba(124, 58, 237, 0.34), transparent 70%);
+}
+
+/* ================= ШАПКА КАРТОЧКИ ================= */
+.pt-contacts__feedback-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	padding: 8px 14px;
+	border-radius: 999px;
+	border: 1px solid var(--a-line);
+	background: rgba(8, 8, 14, 0.6);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	color: var(--a-lav-2);
+}
+
+.pt-contacts__feedback-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--a-mint);
+	box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+	animation: pt-feedback-pulse 2.8s ease-in-out infinite;
+}
+
+/* ================= ВСТРОЕННЫЙ ВИД ФОРМЫ ================= */
+.pt-auth.pt-auth--inline {
+	position: relative;
+	inset: auto;
+	z-index: auto;
+	display: block;
+	width: 100%;
+	padding: 0;
+	visibility: visible;
+	pointer-events: auto;
+}
+
+.pt-auth--inline .pt-auth__dialog {
+	width: 100%;
+	min-height: 0;
+	max-height: none;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto;
+	border-radius: 26px;
+	border-bottom: 1px solid var(--a-line);
+	opacity: 1;
+	transform: none;
+	transition: none;
+	box-shadow:
+		0 48px 120px rgba(0, 0, 0, 0.62),
+		0 0 0 1px rgba(0, 0, 0, 0.4),
+		inset 0 1px 0 rgba(244, 242, 251, 0.07);
+}
+
+.pt-auth--inline .pt-auth__top {
+	justify-content: flex-start;
+	padding: 22px 24px 0;
+}
+
+.pt-auth--inline .pt-auth__scroll {
+	flex: none;
+	min-height: 0;
+	overflow: visible;
+	padding: 20px 24px 26px;
+	scrollbar-width: none;
+}
+
+.pt-auth--inline .pt-auth__scroll[data-scroll="off"],
+.pt-auth--inline .pt-auth__scroll[data-scroll="on"] {
+	overflow-y: visible;
+}
+
+.pt-auth--inline .pt-auth__scroll::-webkit-scrollbar {
+	width: 0;
+	height: 0;
+}
+
+.pt-auth--inline .pt-auth__form {
+	margin-top: 18px;
+}
+
+.pt-auth--inline .pt-auth__title {
+	font-size: clamp(1.55rem, 1.2vw + 1.1rem, 1.95rem);
+}
+
+.pt-auth--inline .pt-auth__switch {
+	margin-top: 14px !important;
+}
+
+.pt-auth--inline .pt-auth__notice {
+	margin-top: 14px !important;
+}
+
+/* ================= ПОЛЯ ФОРМЫ ================= */
+.pt-auth__req-star {
+	color: var(--a-lav-2);
+}
+
+.pt-auth__input--select {
+	padding-right: 42px;
+	appearance: none;
+	-webkit-appearance: none;
+	cursor: pointer;
+}
+
+.pt-auth__input--select option {
+	color: #f4f2fb;
+	background: #14122a;
+}
+
+.pt-auth__select-arrow {
+	position: absolute;
+	right: 14px;
+	display: grid;
+	place-items: center;
+	pointer-events: none;
+	color: rgba(196, 181, 253, 0.65);
+	transition: color 0.25s ease;
+}
+
+.pt-auth__control:focus-within .pt-auth__select-arrow {
+	color: var(--a-lav-2);
+}
+
+.pt-auth__input--textarea {
+	height: auto;
+	min-height: 138px;
+	padding: 13px 15px;
+	line-height: 1.55;
+	resize: vertical;
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes pt-feedback-pulse {
+	0%,
+	100% {
+		box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.14);
+	}
+
+	50% {
+		box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.06);
+	}
+}
+
+/* ================= АДАПТИВ ================= */
+@media (max-width: 1100px) {
+	.pt-contacts__feedback-inner {
+		grid-template-columns: 1fr;
+		gap: 36px;
+	}
+
+	.pt-contacts__feedback-text {
+		max-width: 620px;
+	}
+
+	.pt-contacts__feedback-card {
+		justify-self: center;
+	}
+}
+
+@media (max-width: 700px) {
+	.pt-contacts__feedback {
+		padding-block: 60px 84px;
+	}
+
+	.pt-contacts__feedback-points {
+		margin-top: 22px;
+	}
+
+	.pt-auth--inline .pt-auth__dialog {
+		border-radius: 22px;
+	}
+
+	.pt-auth--inline .pt-auth__top {
+		padding: 16px 16px 0;
+	}
+
+	.pt-auth--inline .pt-auth__scroll {
+		padding: 16px 16px 22px;
+	}
+}
+
+@media (max-width: 640px) {
+	.pt-auth--inline .pt-auth__input--textarea {
+		min-height: 156px;
+	}
+}
+
+/* ================= REDUCED MOTION ================= */
+@media (prefers-reduced-motion: reduce) {
+	.pt-contacts__feedback-dot {
+		animation: none;
+	}
+}
